@@ -124,6 +124,26 @@ langEnBtn?.addEventListener('click', () => {
 paintLang();
 applyLangToDOM(getLang());
 
+/* ---------- Motyw tła (Klasyczny / Świąteczny) ---------- */
+const themeClassicBtn = $('#themeClassicBtn');
+const themeFestiveBtn = $('#themeFestiveBtn');
+const applyBgTheme = (theme) => {
+  const val = theme === 'festive' ? 'festive' : 'classic';
+  document.body.dataset.bgTheme = val;
+  store.set('bgTheme', val);
+  if (themeClassicBtn) {
+    themeClassicBtn.classList.toggle('active', val === 'classic');
+    themeClassicBtn.setAttribute('aria-pressed', String(val === 'classic'));
+  }
+  if (themeFestiveBtn) {
+    themeFestiveBtn.classList.toggle('active', val === 'festive');
+    themeFestiveBtn.setAttribute('aria-pressed', String(val === 'festive'));
+  }
+};
+themeClassicBtn?.addEventListener('click', () => { applyBgTheme('classic'); sfx.pop(); });
+themeFestiveBtn?.addEventListener('click', () => { applyBgTheme('festive'); sfx.pop(); });
+applyBgTheme(store.get('bgTheme', 'classic'));
+
 /* ---------- Ściągawka Technik ---------- */
 const guide = $('#guide');
 const openGuide = () => { guide?.showModal(); sfx.pop(); };

@@ -3564,6 +3564,11 @@ export function applyLangToDOM(lang) {
   const authorBtn = document.querySelector('#authorBtn');
   const authorLink = document.querySelector('#authorLink');
   const footerSpan = document.querySelector('.footer span');
+  const themeSwitcher = document.querySelector('.theme-switcher');
+  const themeClassicBtn = document.querySelector('#themeClassicBtn');
+  const themeClassicTxt = document.querySelector('#themeClassicBtn .theme-txt');
+  const themeFestiveBtn = document.querySelector('#themeFestiveBtn');
+  const themeFestiveTxt = document.querySelector('#themeFestiveBtn .theme-txt');
 
   const aboutRole = document.querySelector('.about-role');
   const missionQuote = document.querySelector('.mission-quote');
@@ -3599,6 +3604,11 @@ export function applyLangToDOM(lang) {
       authorBtnAria: authorBtn?.getAttribute('aria-label') || '',
       authorLink: authorLink?.textContent || '',
       footerSpan: footerSpan?.textContent || '',
+      themeSwitcherAria: themeSwitcher?.getAttribute('aria-label') || 'Wybór tła aplikacji',
+      themeClassicTitle: themeClassicBtn?.getAttribute('title') || 'Tło klasyczne',
+      themeClassicTxt: themeClassicTxt?.textContent || 'Klasyczny',
+      themeFestiveTitle: themeFestiveBtn?.getAttribute('title') || 'Tło świąteczne',
+      themeFestiveTxt: themeFestiveTxt?.textContent || 'Świąteczny',
       aboutRole: aboutRole?.textContent || '',
       missionQuote: missionQuote?.textContent || '',
       aboutDesc: aboutDesc?.textContent || '',
@@ -3635,9 +3645,14 @@ export function applyLangToDOM(lang) {
       authorBtn.setAttribute('aria-label', 'Meet the Creator – Dorian Kalinowski');
     }
     if (authorLink) authorLink.textContent = 'Created by Dorian Kalinowski';
-    if (footerSpan) footerSpan.textContent = '· All rights reserved © 2026 · v1.1';
+    if (footerSpan) footerSpan.textContent = '· All rights reserved © 2026 · V1.2';
+    if (themeSwitcher) themeSwitcher.setAttribute('aria-label', 'Background theme selection');
+    if (themeClassicBtn) themeClassicBtn.setAttribute('title', 'Classic background');
+    if (themeClassicTxt) themeClassicTxt.textContent = 'Classic';
+    if (themeFestiveBtn) themeFestiveBtn.setAttribute('title', 'Festive holiday background');
+    if (themeFestiveTxt) themeFestiveTxt.textContent = 'Festive';
 
-    if (aboutRole) aboutRole.textContent = 'Creator of "World of Memory" (v1.1)';
+    if (aboutRole) aboutRole.textContent = 'Creator of "World of Memory" (V1.2)';
     if (missionQuote) missionQuote.textContent = '“My mission is to empower everyone to learn the most powerful memory techniques through engaging games.”';
     if (aboutDesc) aboutDesc.textContent = 'Hi! I believe no one has a "bad memory". All the techniques memory champions show off (memorizing phone numbers in 3 seconds, decks of cards, or hundreds of words) are based on simple, remarkably fun principles.';
     if (roadmapPreview) {
@@ -3658,7 +3673,7 @@ export function applyLangToDOM(lang) {
       `;
     }
     if (aboutMuted) aboutMuted.textContent = 'Play just a few minutes every day. Your cute animal companions will cheer you on! 🐾';
-    if (aboutCopy) aboutCopy.textContent = 'All rights reserved © 2026 Dorian Kalinowski · v1.1';
+    if (aboutCopy) aboutCopy.textContent = 'All rights reserved © 2026 Dorian Kalinowski · V1.2';
     if (aboutPrimaryBtn) aboutPrimaryBtn.textContent = "Let's play! 🚀";
 
     if (guideTitle) guideTitle.textContent = '💡 10 Memory Techniques in a Nutshell';
@@ -3793,6 +3808,11 @@ export function applyLangToDOM(lang) {
     }
     if (authorLink) authorLink.textContent = domCache.authorLink;
     if (footerSpan) footerSpan.textContent = domCache.footerSpan;
+    if (themeSwitcher) themeSwitcher.setAttribute('aria-label', domCache.themeSwitcherAria);
+    if (themeClassicBtn) themeClassicBtn.setAttribute('title', domCache.themeClassicTitle);
+    if (themeClassicTxt) themeClassicTxt.textContent = domCache.themeClassicTxt;
+    if (themeFestiveBtn) themeFestiveBtn.setAttribute('title', domCache.themeFestiveTitle);
+    if (themeFestiveTxt) themeFestiveTxt.textContent = domCache.themeFestiveTxt;
 
     if (aboutRole) aboutRole.textContent = domCache.aboutRole;
     if (missionQuote) missionQuote.textContent = domCache.missionQuote;

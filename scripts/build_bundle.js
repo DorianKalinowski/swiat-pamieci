@@ -22,6 +22,15 @@ function cleanMascot(content, mascotName) {
     );
 }
 
+const fxCode = readMod('fx.js')
+  .replace(/import\s*\{[^}]*\}\s*from\s*['"][^'"]*['"];?\s*/g, '')
+  .replace(/export\s+function\s+confetti/g, 'function confetti')
+  .trim();
+const catCode = cleanMascot(readMod('cat.js'), 'cat')
+  .replace(/\bconst SVG =/, 'const CAT_SVG =')
+  .replace(/\bhtml:\s*SVG\b/, 'html: CAT_SVG')
+  .trim();
+const tigerCode = cleanMascot(readMod('tiger.js'), 'tiger').trim();
 const foxCode = cleanMascot(readMod('fox.js'), 'fox');
 const owlCode = cleanMascot(readMod('owl.js'), 'owl');
 const parrotCode = cleanMascot(readMod('parrot.js'), 'parrot');
@@ -72,12 +81,11 @@ const i18nRaw = fs.readFileSync(path.join(__dirname, '..', 'js', 'i18n.js'), 'ut
   .replace(/export\s+function/g, 'function')
   .replace(/export\s+const/g, 'const');
 
-const i18nCode = `
-  /* ==========================================================================
+const i18nCode = `/* ==========================================================================
      2B. INTERNATIONALIZATION (i18n) – POLSKI 🇵🇱 & AMERICAN ENGLISH 🇺🇸
      ========================================================================== */
-  ${i18nRaw}
-`;
+  ${i18nRaw.trim()}
+  `;
 
 let updatedBeforePart = beforePart;
 
@@ -107,15 +115,39 @@ updatedBeforePart = updatedBeforePart.replace(
 );
 
 // 2. Insert i18nCode right before Section 3 (after stripping any previous 2B block)
-const i18nBlockRegex = /\/\*\s*={10,}\s*\n\s*2B\. INTERNATIONALIZATION[\s\S]*?(?=\/\*\s*={10,}\s*\n\s*3\. SOUND)/;
+const i18nBlockRegex = /\n?\s*\/\*\s*={10,}\s*\n\s*2B\. INTERNATIONALIZATION[\s\S]*?(?=\/\*\s*={10,}\s*\n\s*3\. SOUND)/;
 if (i18nBlockRegex.test(updatedBeforePart)) {
-  updatedBeforePart = updatedBeforePart.replace(i18nBlockRegex, '');
+  updatedBeforePart = updatedBeforePart.replace(i18nBlockRegex, '\n\n  ');
 }
 
 const sec3Header = '/* ==========================================================================\n     3. SOUND (WEB AUDIO API & HARMONIC PENTATONIC TONES)';
 if (updatedBeforePart.includes(sec3Header)) {
-  updatedBeforePart = updatedBeforePart.replace(sec3Header, i18nCode + '\n  ' + sec3Header);
+  updatedBeforePart = updatedBeforePart.replace(sec3Header, i18nCode + '\n' + sec3Header);
 }
+
+// 2B. Replace Sections 4 (fx), 5 (cat), 5B (tiger) with modular sources so build stays idempotent
+const sec4to6Regex = /\/\*\s*={10,}\s*\n\s*4\. CONFETTI FX\s*\n\s*={10,}\s*\*\/[\s\S]*?(?=\/\*\s*={10,}\s*\n\s*6\. DIGITS GAME UTILITIES)/;
+if (!sec4to6Regex.test(updatedBeforePart)) {
+  console.error('Failed to locate Sections 4..6 in bundle.js');
+  process.exit(1);
+}
+const refreshedCoreSections = `/* ==========================================================================
+     4. CONFETTI FX
+     ========================================================================== */
+  ${fxCode.replace(/\n/g, '\n  ')}
+
+  /* ==========================================================================
+     5. KOT MRUCZEK (MASCOT)
+     ========================================================================== */
+  ${catCode.replace(/\n/g, '\n  ')}
+
+  /* ==========================================================================
+     5B. TYGRYSEK LEON (MASCOT FOR PALACE)
+     ========================================================================== */
+  ${tigerCode.replace(/\n/g, '\n  ')}
+
+  `;
+updatedBeforePart = updatedBeforePart.replace(sec4to6Regex, refreshedCoreSections);
 
 // 3. Update Cat and Tiger say(...) in beforePart
 updatedBeforePart = updatedBeforePart.replace(
@@ -142,7 +174,7 @@ if (sec15Idx === -1) {
   process.exit(1);
 }
 
-const restOfBundle = original.slice(sec15Idx + gamesEndTarget.length);
+const restOfBundle = original.slice(sec15Idx + gamesEndTarget.length).replace(/^(?:\r?\n)+/, '');
 
 // New 10-games registry
 const newGamesRegistry = `
@@ -315,12 +347,32 @@ const langWiring = `
   if (typeof applyLangToDOM === 'function') {
     applyLangToDOM(typeof getLang === 'function' ? getLang() : 'pl');
   }
+
+  /* ---------- Motyw tła (Klasyczny / Świąteczny) ---------- */
+  const themeClassicBtn = $('#themeClassicBtn');
+  const themeFestiveBtn = $('#themeFestiveBtn');
+  const applyBgTheme = (theme) => {
+    const val = theme === 'festive' ? 'festive' : 'classic';
+    document.body.dataset.bgTheme = val;
+    store.set('bgTheme', val);
+    if (themeClassicBtn) {
+      themeClassicBtn.classList.toggle('active', val === 'classic');
+      themeClassicBtn.setAttribute('aria-pressed', String(val === 'classic'));
+    }
+    if (themeFestiveBtn) {
+      themeFestiveBtn.classList.toggle('active', val === 'festive');
+      themeFestiveBtn.setAttribute('aria-pressed', String(val === 'festive'));
+    }
+  };
+  themeClassicBtn?.addEventListener('click', () => { applyBgTheme('classic'); sfx.pop(); });
+  themeFestiveBtn?.addEventListener('click', () => { applyBgTheme('festive'); sfx.pop(); });
+  applyBgTheme(store.get('bgTheme', 'classic'));
 `;
 
 // Clean any previously injected langWiring in updatedRest
-const langBlockRegex = /\/\*\s*-{10}\s*Język \(PL \/ USA\)[\s\S]*?(?=\/\*\s*-{10}\s*Ściągawka|const guide =)/;
+const langBlockRegex = /(?:\r?\n)*\s*\/\*\s*-{10}\s*Język \(PL \/ USA\)[\s\S]*?(?=const guide =)/;
 if (langBlockRegex.test(updatedRest)) {
-  updatedRest = updatedRest.replace(langBlockRegex, '');
+  updatedRest = updatedRest.replace(langBlockRegex, '\n\n  ');
 }
 // Restore soundBtn click listener if corrupted
 updatedRest = updatedRest.replace(
@@ -331,7 +383,7 @@ updatedRest = updatedRest.replace(
 // Insert langWiring right before guideBtn setup
 const guideTarget = "const guide = $('#guide');";
 if (updatedRest.includes(guideTarget) && !updatedRest.includes("langPlBtn")) {
-  updatedRest = updatedRest.replace(guideTarget, langWiring + "\n  " + guideTarget);
+  updatedRest = updatedRest.replace(guideTarget, langWiring.trim() + "\n\n  " + guideTarget);
 }
 
 // Ensure route updates DOM on navigation

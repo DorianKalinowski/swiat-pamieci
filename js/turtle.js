@@ -3,7 +3,35 @@ import { sfx } from './sound.js';
 
 const TURTLE_SVG = `
 <svg class="turtle" viewBox="0 0 200 230" data-mood="happy" aria-hidden="true">
-  <ellipse cx="100" cy="222" rx="58" ry="6" fill="#000" opacity=".25"/>
+  <defs>
+    <radialGradient id="turtle-shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000" stop-opacity=".3"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="turtle-skin" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4ade80"/>
+      <stop offset="55%" stop-color="#2ecc71"/>
+      <stop offset="100%" stop-color="#1e8449"/>
+    </linearGradient>
+    <linearGradient id="turtle-shell" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#27ae60"/>
+      <stop offset="100%" stop-color="#145a32"/>
+    </linearGradient>
+    <radialGradient id="turtle-dial" cx="45%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#fffbeb"/>
+      <stop offset="100%" stop-color="#f9e79f"/>
+    </radialGradient>
+    <linearGradient id="turtle-brass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="60%" stop-color="#d4ac0d"/>
+      <stop offset="100%" stop-color="#9a7d0a"/>
+    </linearGradient>
+    <radialGradient id="turtle-blush" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff5e86" stop-opacity=".7"/>
+      <stop offset="100%" stop-color="#ff5e86" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="100" cy="222" rx="60" ry="7" fill="url(#turtle-shadow)"/>
   <g class="all">
     <!-- Płetwy / łapki tylne -->
     <ellipse cx="50" cy="195" rx="20" ry="12" fill="#229954" transform="rotate(-20 50 195)"/>
@@ -13,55 +41,49 @@ const TURTLE_SVG = `
 
     <!-- Skorupa żółwia z motywem zegara -->
     <g class="shell">
-      <!-- Główny pancerz -->
-      <ellipse cx="100" cy="165" rx="64" ry="52" fill="#196f3d"/>
-      <ellipse cx="100" cy="165" rx="56" ry="44" fill="#27ae60"/>
-      <!-- Tarcza zegarowa na skorupie -->
-      <circle cx="100" cy="165" r="34" fill="#fcf3cf" stroke="#b7950b" stroke-width="3"/>
-      <!-- Oznaczenia godzin 12, 3, 6, 9 -->
+      <ellipse cx="100" cy="165" rx="64" ry="52" fill="#145a32"/>
+      <ellipse cx="100" cy="165" rx="57" ry="45" fill="url(#turtle-shell)"/>
+      <circle cx="100" cy="165" r="34" fill="url(#turtle-dial)" stroke="url(#turtle-brass)" stroke-width="3.5"/>
       <rect x="99" y="135" width="2" height="6" fill="#7d6608"/>
       <rect x="99" y="189" width="2" height="6" fill="#7d6608"/>
       <rect x="70" y="164" width="6" height="2" fill="#7d6608"/>
       <rect x="124" y="164" width="6" height="2" fill="#7d6608"/>
-      <!-- Wskazówki zegara -->
-      <line x1="100" y1="165" x2="100" y2="145" stroke="#7d6608" stroke-width="3" stroke-linecap="round"/>
-      <line x1="100" y1="165" x2="116" y2="165" stroke="#9a7d0a" stroke-width="2.5" stroke-linecap="round"/>
-      <circle cx="100" cy="165" r="3.5" fill="#d4ac0d"/>
-      <!-- Płytki skorupy dookoła tarczy -->
-      <path d="M50 150 Q70 142 80 152" stroke="#196f3d" stroke-width="2.5" fill="none"/>
-      <path d="M150 150 Q130 142 120 152" stroke="#196f3d" stroke-width="2.5" fill="none"/>
-      <path d="M52 180 Q70 186 82 178" stroke="#196f3d" stroke-width="2.5" fill="none"/>
-      <path d="M148 180 Q130 186 118 178" stroke="#196f3d" stroke-width="2.5" fill="none"/>
+      <line class="clock-hand-hour" x1="100" y1="165" x2="100" y2="147" stroke="#7d6608" stroke-width="3" stroke-linecap="round"/>
+      <line class="clock-hand-min" x1="100" y1="165" x2="117" y2="165" stroke="#b45309" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="100" cy="165" r="3.8" fill="#d4ac0d"/>
+      <path d="M50 150 Q70 142 80 152" stroke="#145a32" stroke-width="2.5" fill="none"/>
+      <path d="M150 150 Q130 142 120 152" stroke="#145a32" stroke-width="2.5" fill="none"/>
+      <path d="M52 180 Q70 186 82 178" stroke="#145a32" stroke-width="2.5" fill="none"/>
+      <path d="M148 180 Q130 186 118 178" stroke="#145a32" stroke-width="2.5" fill="none"/>
     </g>
 
     <!-- Płetwy / łapki przednie machające -->
-    <path class="arm arm-l" d="M46 142 q-22 18 -10 38" stroke="#2ecc71" stroke-width="16" stroke-linecap="round" fill="none"/>
-    <path class="arm arm-r" d="M154 142 q22 18 10 38" stroke="#2ecc71" stroke-width="16" stroke-linecap="round" fill="none"/>
+    <path class="arm arm-l" d="M46 142 q-22 18 -10 38" stroke="url(#turtle-skin)" stroke-width="16" stroke-linecap="round" fill="none"/>
+    <path class="arm arm-r" d="M154 142 q22 18 10 38" stroke="url(#turtle-skin)" stroke-width="16" stroke-linecap="round" fill="none"/>
     <ellipse cx="78" cy="216" rx="15" ry="8" fill="#1e8449"/>
     <ellipse cx="122" cy="216" rx="15" ry="8" fill="#1e8449"/>
 
     <!-- Głowa żółwika -->
     <g class="head">
-      <ellipse cx="100" cy="92" rx="54" ry="46" fill="#2ecc71"/>
+      <ellipse cx="100" cy="92" rx="54" ry="46" fill="url(#turtle-skin)"/>
+      <ellipse cx="82" cy="58" rx="16" ry="6" fill="#fff" opacity=".2" transform="rotate(-10 82 58)"/>
       <ellipse cx="100" cy="106" rx="36" ry="24" fill="#a9dfbf" opacity=".6"/>
-      <!-- Różowe policzki -->
-      <circle cx="66" cy="104" r="9" fill="#ff708f" opacity=".6"/>
-      <circle cx="134" cy="104" r="9" fill="#ff708f" opacity=".6"/>
-      <!-- Mały kapelusik lub czapeczka studencka z cyferblatem -->
-      <ellipse cx="100" cy="50" rx="18" ry="4" fill="#d4ac0d"/>
-      <path d="M92 49 L94 38 L106 38 L108 49 Z" fill="#b7950b"/>
-      <circle cx="100" cy="38" r="3" fill="#f9e79f"/>
+      <circle cx="66" cy="104" r="11" fill="url(#turtle-blush)"/>
+      <circle cx="134" cy="104" r="11" fill="url(#turtle-blush)"/>
+      <!-- Złota czapeczka zegarmistrza -->
+      <ellipse cx="100" cy="50" rx="19" ry="4.5" fill="url(#turtle-brass)"/>
+      <path d="M92 49 L94 37 L106 37 L108 49 Z" fill="#b7950b"/>
+      <circle cx="100" cy="36" r="3.4" fill="#fef08a"/>
 
       <!-- Oczy w bezpiecznych slotach -->
       <g class="eyes">
-        <g class="eye-slot" transform="translate(76 90)"><g class="eye"><ellipse rx="11" ry="14" fill="#145a32"/><g class="pupil"><circle cx="3" cy="-5" r="4.6" fill="#fff"/><circle cx="-3" cy="4" r="2.2" fill="#fff" opacity=".85"/><circle cx="0" cy="1" r="1.3" fill="#fff" opacity=".9"/></g></g></g>
-        <g class="eye-slot" transform="translate(124 90)"><g class="eye"><ellipse rx="11" ry="14" fill="#145a32"/><g class="pupil"><circle cx="3" cy="-5" r="4.6" fill="#fff"/><circle cx="-3" cy="4" r="2.2" fill="#fff" opacity=".85"/><circle cx="0" cy="1" r="1.3" fill="#fff" opacity=".9"/></g></g></g>
+        <g class="eye-slot" transform="translate(76 90)"><g class="eye"><ellipse rx="11.5" ry="14.5" fill="#145a32"/><ellipse rx="9.5" ry="12" fill="none" stroke="#3ef0c0" stroke-width="1.3" opacity=".55"/><g class="pupil"><circle cx="3" cy="-5" r="4.8" fill="#fff"/><circle cx="-3" cy="4" r="2.2" fill="#fff" opacity=".85"/><circle cx="0" cy="1" r="1.3" fill="#fff" opacity=".95"/></g></g></g>
+        <g class="eye-slot" transform="translate(124 90)"><g class="eye"><ellipse rx="11.5" ry="14.5" fill="#145a32"/><ellipse rx="9.5" ry="12" fill="none" stroke="#3ef0c0" stroke-width="1.3" opacity=".55"/><g class="pupil"><circle cx="3" cy="-5" r="4.8" fill="#fff"/><circle cx="-3" cy="4" r="2.2" fill="#fff" opacity=".85"/><circle cx="0" cy="1" r="1.3" fill="#fff" opacity=".95"/></g></g></g>
       </g>
       <g class="eyes-closed" fill="none" stroke="#145a32" stroke-width="5" stroke-linecap="round">
         <path d="M64 94 Q76 78 88 94"/>
         <path d="M112 94 Q124 78 136 94"/>
       </g>
-      <!-- Nozdrza i uśmiech -->
       <circle cx="96" cy="105" r="1.5" fill="#145a32"/>
       <circle cx="104" cy="105" r="1.5" fill="#145a32"/>
       <path class="mouth m-smile" d="M100 110 q-9 8 -16 2 M100 110 q9 8 16 2" stroke="#145a32" stroke-width="3" fill="none" stroke-linecap="round"/>
@@ -94,7 +116,8 @@ export function createTurtle({ size = 'md', pokeLines = POKE } = {}) {
   const bubble = h('div', { class: 'bubble' }, text, live);
   const el = h('div', { class: `turtle-wrap turtle-${size}` }, figure, bubble);
 
-  let typeId = 0, revertT, dead = false;
+  let typeId = 0, revertT, dead = false, wasConnected = false, born = Date.now();
+  let rafId = 0, lastX = 0, lastY = 0;
 
   function setMood(m, revertMs = 0) {
     svg.dataset.mood = m;
@@ -125,13 +148,24 @@ export function createTurtle({ size = 'md', pokeLines = POKE } = {}) {
     }
   }
 
+  function flash(cls, ms) {
+    svg.classList.add(cls);
+    setTimeout(() => svg.classList.remove(cls), ms);
+  }
+
+  function spin() {
+    figure.classList.remove('spin'); void figure.offsetWidth;
+    figure.classList.add('spin');
+    sfx.tick?.();
+  }
+
   function hideBubble() {
     typeId++;
     bubble.classList.remove('show');
   }
 
   function poke() {
-    sfx.meow();
+    spin();
     setMood('cheer', 1500);
     const line = pokeLines[rand(0, pokeLines.length - 1)];
     say(line, 'cheer', { revert: 3200 });
@@ -139,20 +173,42 @@ export function createTurtle({ size = 'md', pokeLines = POKE } = {}) {
   figure.addEventListener('click', poke);
 
   function lookAt(x, y) {
-    if (svg.dataset.mood === 'sleep') return;
-    const r = figure.getBoundingClientRect();
-    const cx = r.left + r.width / 2;
-    const cy = r.top + r.height * 0.4;
-    const dx = Math.max(-1, Math.min(1, (x - cx) / (window.innerWidth / 2 || 1)));
-    const dy = Math.max(-1, Math.min(1, (y - cy) / (window.innerHeight / 2 || 1)));
-    const pupils = figure.querySelectorAll('.pupil');
-    pupils.forEach(p => {
-      p.setAttribute('transform', `translate(${(dx * 4).toFixed(1)} ${(dy * 3).toFixed(1)})`);
-    });
+    if (dead || !el.isConnected || svg.dataset.mood === 'sleep') return;
+    const r = svg.getBoundingClientRect();
+    const dx = x - (r.left + r.width / 2);
+    const dy = y - (r.top + r.height * .4);
+    const d = Math.hypot(dx, dy) || 1;
+    const k = Math.min(1, d / 220);
+    svg.style.setProperty('--px', (dx / d * k * 4).toFixed(2));
+    svg.style.setProperty('--py', (dy / d * k * 4).toFixed(2));
   }
 
-  const onMove = e => lookAt(e.clientX, e.clientY);
+  function updateLook() {
+    rafId = 0;
+    lookAt(lastX, lastY);
+  }
+
+  const onMove = e => {
+    if (e.pointerType === 'touch' || dead || !el.isConnected) return;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    if (!rafId) {
+      rafId = typeof requestAnimationFrame === 'function' ? requestAnimationFrame(updateLook) : (updateLook(), 0);
+    }
+  };
   window.addEventListener('pointermove', onMove, { passive: true });
+
+  (async function idle() {
+    while (!dead) {
+      await sleep(4500 + Math.random() * 4500);
+      if (el.isConnected) wasConnected = true;
+      else if (wasConnected || Date.now() - born > 30000) break;
+      else continue;
+      if (typeof document !== 'undefined' && document.hidden) continue;
+      flash(rand(['hop', 'wave']), 900);
+    }
+    window.removeEventListener('pointermove', onMove);
+  })();
 
   return {
     el,
@@ -161,10 +217,15 @@ export function createTurtle({ size = 'md', pokeLines = POKE } = {}) {
     say,
     hideBubble,
     poke,
+    spin,
+    wave(ms = 1800) { flash('wave', ms); },
+    hop() { flash('hop', 700); },
     lookAt,
     destroy() {
       dead = true;
+      typeId++;
       clearTimeout(revertT);
+      if (rafId && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(rafId);
       window.removeEventListener('pointermove', onMove);
     }
   };

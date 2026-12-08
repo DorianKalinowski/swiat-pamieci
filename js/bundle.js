@@ -112,17 +112,6 @@
     }
   }
 
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
   /* ==========================================================================
      2B. INTERNATIONALIZATION (i18n) – POLSKI 🇵🇱 & AMERICAN ENGLISH 🇺🇸
      ========================================================================== */
@@ -3692,6 +3681,11 @@ function applyLangToDOM(lang) {
   const authorBtn = document.querySelector('#authorBtn');
   const authorLink = document.querySelector('#authorLink');
   const footerSpan = document.querySelector('.footer span');
+  const themeSwitcher = document.querySelector('.theme-switcher');
+  const themeClassicBtn = document.querySelector('#themeClassicBtn');
+  const themeClassicTxt = document.querySelector('#themeClassicBtn .theme-txt');
+  const themeFestiveBtn = document.querySelector('#themeFestiveBtn');
+  const themeFestiveTxt = document.querySelector('#themeFestiveBtn .theme-txt');
 
   const aboutRole = document.querySelector('.about-role');
   const missionQuote = document.querySelector('.mission-quote');
@@ -3727,6 +3721,11 @@ function applyLangToDOM(lang) {
       authorBtnAria: authorBtn?.getAttribute('aria-label') || '',
       authorLink: authorLink?.textContent || '',
       footerSpan: footerSpan?.textContent || '',
+      themeSwitcherAria: themeSwitcher?.getAttribute('aria-label') || 'Wybór tła aplikacji',
+      themeClassicTitle: themeClassicBtn?.getAttribute('title') || 'Tło klasyczne',
+      themeClassicTxt: themeClassicTxt?.textContent || 'Klasyczny',
+      themeFestiveTitle: themeFestiveBtn?.getAttribute('title') || 'Tło świąteczne',
+      themeFestiveTxt: themeFestiveTxt?.textContent || 'Świąteczny',
       aboutRole: aboutRole?.textContent || '',
       missionQuote: missionQuote?.textContent || '',
       aboutDesc: aboutDesc?.textContent || '',
@@ -3763,9 +3762,14 @@ function applyLangToDOM(lang) {
       authorBtn.setAttribute('aria-label', 'Meet the Creator – Dorian Kalinowski');
     }
     if (authorLink) authorLink.textContent = 'Created by Dorian Kalinowski';
-    if (footerSpan) footerSpan.textContent = '· All rights reserved © 2026 · v1.1';
+    if (footerSpan) footerSpan.textContent = '· All rights reserved © 2026 · V1.2';
+    if (themeSwitcher) themeSwitcher.setAttribute('aria-label', 'Background theme selection');
+    if (themeClassicBtn) themeClassicBtn.setAttribute('title', 'Classic background');
+    if (themeClassicTxt) themeClassicTxt.textContent = 'Classic';
+    if (themeFestiveBtn) themeFestiveBtn.setAttribute('title', 'Festive holiday background');
+    if (themeFestiveTxt) themeFestiveTxt.textContent = 'Festive';
 
-    if (aboutRole) aboutRole.textContent = 'Creator of "World of Memory" (v1.1)';
+    if (aboutRole) aboutRole.textContent = 'Creator of "World of Memory" (V1.2)';
     if (missionQuote) missionQuote.textContent = '“My mission is to empower everyone to learn the most powerful memory techniques through engaging games.”';
     if (aboutDesc) aboutDesc.textContent = 'Hi! I believe no one has a "bad memory". All the techniques memory champions show off (memorizing phone numbers in 3 seconds, decks of cards, or hundreds of words) are based on simple, remarkably fun principles.';
     if (roadmapPreview) {
@@ -3786,7 +3790,7 @@ function applyLangToDOM(lang) {
       `;
     }
     if (aboutMuted) aboutMuted.textContent = 'Play just a few minutes every day. Your cute animal companions will cheer you on! 🐾';
-    if (aboutCopy) aboutCopy.textContent = 'All rights reserved © 2026 Dorian Kalinowski · v1.1';
+    if (aboutCopy) aboutCopy.textContent = 'All rights reserved © 2026 Dorian Kalinowski · V1.2';
     if (aboutPrimaryBtn) aboutPrimaryBtn.textContent = "Let's play! 🚀";
 
     if (guideTitle) guideTitle.textContent = '💡 10 Memory Techniques in a Nutshell';
@@ -3921,6 +3925,11 @@ function applyLangToDOM(lang) {
     }
     if (authorLink) authorLink.textContent = domCache.authorLink;
     if (footerSpan) footerSpan.textContent = domCache.footerSpan;
+    if (themeSwitcher) themeSwitcher.setAttribute('aria-label', domCache.themeSwitcherAria);
+    if (themeClassicBtn) themeClassicBtn.setAttribute('title', domCache.themeClassicTitle);
+    if (themeClassicTxt) themeClassicTxt.textContent = domCache.themeClassicTxt;
+    if (themeFestiveBtn) themeFestiveBtn.setAttribute('title', domCache.themeFestiveTitle);
+    if (themeFestiveTxt) themeFestiveTxt.textContent = domCache.themeFestiveTxt;
 
     if (aboutRole) aboutRole.textContent = domCache.aboutRole;
     if (missionQuote) missionQuote.textContent = domCache.missionQuote;
@@ -3941,20 +3950,8 @@ function applyLangToDOM(lang) {
     if (installGhostBtn) installGhostBtn.textContent = domCache.installGhostBtn;
   }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-  /* ==========================================================================
+  
+/* ==========================================================================
      3. SOUND (WEB AUDIO API & HARMONIC PENTATONIC TONES)
      ========================================================================== */
   let ctx;
@@ -4028,15 +4025,17 @@ function applyLangToDOM(lang) {
   function confetti(count = 120) {
     if (reducedMotion()) return;
     const c = document.createElement('canvas');
-    const gctx = c.getContext ? c.getContext('2d') : null;
-    if (!gctx) return;
+    const ctx = c.getContext ? c.getContext('2d') : null;
+    if (!ctx) return;
     c.className = 'confetti';
-    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const isNarrow = innerWidth < 640;
+    const actualCount = isNarrow ? Math.min(count, 55) : count;
+    const dpr = Math.min(devicePixelRatio || 1, isNarrow ? 1.5 : 2);
     const W = c.width = innerWidth * dpr;
     const H = c.height = innerHeight * dpr;
     document.body.append(c);
     const colors = ['#7c5cff', '#ff6bd6', '#3ef0c0', '#ffc857', '#ffffff'];
-    const ps = Array.from({ length: count }, () => ({
+    const ps = Array.from({ length: actualCount }, () => ({
       x: W / 2 + (Math.random() - .5) * W * .3,
       y: H * .55,
       vx: (Math.random() - .5) * 16 * dpr,
@@ -4049,15 +4048,15 @@ function applyLangToDOM(lang) {
     const t0 = performance.now();
     (function frame(t) {
       const k = (t - t0) / 2400;
-      gctx.clearRect(0, 0, W, H);
+      ctx.clearRect(0, 0, W, H);
+      ctx.globalAlpha = Math.max(0, 1 - k);
       for (const p of ps) {
         p.vy += .45 * dpr; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.vx *= .99;
-        gctx.save();
-        gctx.globalAlpha = Math.max(0, 1 - k);
-        gctx.translate(p.x, p.y); gctx.rotate(p.r);
-        gctx.fillStyle = p.c;
-        gctx.fillRect(-p.s / 2, -p.s / 3, p.s, p.s * .6);
-        gctx.restore();
+        ctx.save();
+        ctx.translate(p.x, p.y); ctx.rotate(p.r);
+        ctx.fillStyle = p.c;
+        ctx.fillRect(-p.s / 2, -p.s / 3, p.s, p.s * .6);
+        ctx.restore();
       }
       if (k < 1) requestAnimationFrame(frame); else c.remove();
     })(t0);
@@ -4068,29 +4067,85 @@ function applyLangToDOM(lang) {
      ========================================================================== */
   const CAT_SVG = `
   <svg class="cat" viewBox="0 0 200 230" data-mood="happy" aria-hidden="true">
-    <ellipse cx="100" cy="222" rx="56" ry="6" fill="#000" opacity=".25"/>
+    <defs>
+      <radialGradient id="cat-shadow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#000" stop-opacity=".3"/>
+        <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="cat-fur" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#ffc978"/>
+        <stop offset="55%" stop-color="#ffb35c"/>
+        <stop offset="100%" stop-color="#f28d35"/>
+      </linearGradient>
+      <linearGradient id="cat-tail-g" x1="0%" y1="100%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#f28d35"/>
+        <stop offset="100%" stop-color="#ffc978"/>
+      </linearGradient>
+      <radialGradient id="cat-belly" cx="50%" cy="35%" r="65%">
+        <stop offset="0%" stop-color="#fff8ee"/>
+        <stop offset="100%" stop-color="#ffe1ba"/>
+      </radialGradient>
+      <radialGradient id="cat-blush" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#ff5e86" stop-opacity=".75"/>
+        <stop offset="100%" stop-color="#ff5e86" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="cat-collar" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#14b8a6"/>
+        <stop offset="50%" stop-color="#3ef0c0"/>
+        <stop offset="100%" stop-color="#0d9488"/>
+      </linearGradient>
+      <radialGradient id="cat-bell" cx="35%" cy="30%" r="70%">
+        <stop offset="0%" stop-color="#fef08a"/>
+        <stop offset="55%" stop-color="#fbbf24"/>
+        <stop offset="100%" stop-color="#d97706"/>
+      </radialGradient>
+    </defs>
+    <ellipse cx="100" cy="222" rx="60" ry="7" fill="url(#cat-shadow)"/>
     <g class="all">
-      <g class="tail"><path d="M140 190 C 196 196, 202 128, 172 108" stroke="#f59a3c" stroke-width="17" fill="none" stroke-linecap="round"/><path d="M172 108 C 168 102, 166 100, 164 98" stroke="#fff3e0" stroke-width="17" fill="none" stroke-linecap="round"/></g>
-      <g class="body">
-        <ellipse cx="100" cy="170" rx="52" ry="48" fill="#ffb35c"/>
-        <ellipse cx="100" cy="180" rx="30" ry="34" fill="#ffe9cc"/>
+      <g class="tail">
+        <path d="M140 190 C 196 196, 202 128, 172 108" stroke="url(#cat-tail-g)" stroke-width="18" fill="none" stroke-linecap="round"/>
+        <path d="M172 108 C 168 102, 166 100, 164 98" stroke="#fff6ea" stroke-width="17" fill="none" stroke-linecap="round"/>
       </g>
-      <path class="arm arm-l" d="M62 152 q-14 22 -6 44" stroke="#ffb35c" stroke-width="17" stroke-linecap="round" fill="none"/>
-      <path class="arm arm-r" d="M138 152 q14 22 6 44" stroke="#ffb35c" stroke-width="17" stroke-linecap="round" fill="none"/>
-      <ellipse cx="80" cy="214" rx="17" ry="9" fill="#ffb35c"/><ellipse cx="120" cy="214" rx="17" ry="9" fill="#ffb35c"/>
+      <g class="body">
+        <ellipse cx="100" cy="170" rx="52" ry="48" fill="url(#cat-fur)"/>
+        <ellipse cx="100" cy="180" rx="31" ry="34" fill="url(#cat-belly)"/>
+        <path d="M90 148 q10 7 20 0 q-5 9 -10 9 q-5 0 -10 -9z" fill="#fffaf2" opacity=".85"/>
+      </g>
+      <path class="arm arm-l" d="M62 152 q-14 22 -6 44" stroke="url(#cat-fur)" stroke-width="17" stroke-linecap="round" fill="none"/>
+      <path class="arm arm-r" d="M138 152 q14 22 6 44" stroke="url(#cat-fur)" stroke-width="17" stroke-linecap="round" fill="none"/>
+      <ellipse cx="80" cy="214" rx="17" ry="9" fill="#f59a3c"/>
+      <ellipse cx="120" cy="214" rx="17" ry="9" fill="#f59a3c"/>
+      <ellipse cx="80" cy="214" rx="8" ry="4.5" fill="#ffd9b3"/>
+      <ellipse cx="120" cy="214" rx="8" ry="4.5" fill="#ffd9b3"/>
+      <g class="collar">
+        <path d="M68 135 Q100 148 132 135" stroke="url(#cat-collar)" stroke-width="8.5" fill="none" stroke-linecap="round"/>
+        <circle cx="100" cy="146" r="8" fill="url(#cat-bell)" stroke="#b45309" stroke-width="1.4"/>
+        <path d="M100 141.5 l1.3 2.7 3 .4 -2.2 2 .5 3 -2.6-1.4 -2.6 1.4 .5-3 -2.2-2 3-.4z" fill="#fffbeb"/>
+      </g>
       <g class="head">
-        <g class="ear ear-l"><path d="M48 76 L52 22 L96 54 Z" fill="#ffb35c"/><path d="M58 64 L60 38 L82 54 Z" fill="#ff9db0"/></g>
-        <g class="ear ear-r"><path d="M152 76 L148 22 L104 54 Z" fill="#ffb35c"/><path d="M142 64 L140 38 L118 54 Z" fill="#ff9db0"/></g>
-        <ellipse cx="100" cy="92" rx="60" ry="52" fill="#ffb35c"/>
-        <path d="M100 42 v14 M86 45 l3 12 M114 45 l-3 12" stroke="#f08a2c" stroke-width="5" stroke-linecap="round"/>
-        <circle cx="64" cy="106" r="9" fill="#ff708f" opacity=".6"/><circle cx="136" cy="106" r="9" fill="#ff708f" opacity=".6"/>
-        <ellipse cx="94" cy="110" rx="8" ry="5" fill="#fff8ef" opacity=".7"/><ellipse cx="106" cy="110" rx="8" ry="5" fill="#fff8ef" opacity=".7"/>
+        <g class="ear ear-l">
+          <path d="M48 76 L52 20 L96 54 Z" fill="url(#cat-fur)"/>
+          <path d="M58 64 L60 36 L82 54 Z" fill="#ff9db5"/>
+        </g>
+        <g class="ear ear-r">
+          <path d="M152 76 L148 20 L104 54 Z" fill="url(#cat-fur)"/>
+          <path d="M142 64 L140 36 L118 54 Z" fill="#ff9db5"/>
+        </g>
+        <ellipse cx="100" cy="92" rx="60" ry="52" fill="url(#cat-fur)"/>
+        <ellipse cx="80" cy="56" rx="22" ry="9" fill="#fff8e8" opacity=".24" transform="rotate(-12 80 56)"/>
+        <path d="M100 42 v14 M86 45 l3 12 M114 45 l-3 12" stroke="#e07420" stroke-width="5" stroke-linecap="round"/>
+        <path d="M47 86 l11 3 M45 95 l12 1 M153 86 l-11 3 M155 95 l-12 1" stroke="#e07420" stroke-width="3.6" stroke-linecap="round" opacity=".8"/>
+        <circle cx="64" cy="106" r="11" fill="url(#cat-blush)"/>
+        <circle cx="136" cy="106" r="11" fill="url(#cat-blush)"/>
+        <ellipse cx="93" cy="111" rx="9" ry="6" fill="#fffaf2" opacity=".85"/>
+        <ellipse cx="107" cy="111" rx="9" ry="6" fill="#fffaf2" opacity=".85"/>
         <g class="eyes">
-          <g class="eye-slot" transform="translate(76 90)"><g class="eye"><ellipse rx="11" ry="14" fill="#2b2140"/><g class="pupil"><circle cx="3" cy="-5" r="4.6" fill="#fff"/><circle cx="-3" cy="4" r="2.2" fill="#fff" opacity=".85"/><circle cx="0" cy="1" r="1.3" fill="#fff" opacity=".9"/></g></g></g>
-          <g class="eye-slot" transform="translate(124 90)"><g class="eye"><ellipse rx="11" ry="14" fill="#2b2140"/><g class="pupil"><circle cx="3" cy="-5" r="4.6" fill="#fff"/><circle cx="-3" cy="4" r="2.2" fill="#fff" opacity=".85"/><circle cx="0" cy="1" r="1.3" fill="#fff" opacity=".9"/></g></g></g>
+          <g class="eye-slot" transform="translate(76 90)"><g class="eye"><ellipse rx="11.5" ry="14.5" fill="#2b2140"/><ellipse rx="9.5" ry="12" fill="none" stroke="#8b5cf6" stroke-width="1.3" opacity=".55"/><g class="pupil"><circle cx="3" cy="-5" r="4.8" fill="#fff"/><circle cx="-3" cy="4" r="2.2" fill="#fff" opacity=".85"/><circle cx="0" cy="1" r="1.3" fill="#fff" opacity=".95"/></g></g></g>
+          <g class="eye-slot" transform="translate(124 90)"><g class="eye"><ellipse rx="11.5" ry="14.5" fill="#2b2140"/><ellipse rx="9.5" ry="12" fill="none" stroke="#8b5cf6" stroke-width="1.3" opacity=".55"/><g class="pupil"><circle cx="3" cy="-5" r="4.8" fill="#fff"/><circle cx="-3" cy="4" r="2.2" fill="#fff" opacity=".85"/><circle cx="0" cy="1" r="1.3" fill="#fff" opacity=".95"/></g></g></g>
         </g>
         <g class="eyes-closed" fill="none" stroke="#2b2140" stroke-width="5" stroke-linecap="round"><path d="M64 94 Q76 78 88 94"/><path d="M112 94 Q124 78 136 94"/></g>
-        <path d="M94 104 h12 l-6 7 z" fill="#ff6f8c"/>
+        <path d="M94 104 h12 l-6 7 z" fill="#ff668a"/>
+        <circle cx="98" cy="106" r="1.2" fill="#fff" opacity=".7"/>
         <path class="mouth m-smile" d="M100 111 q-8 11 -17 4 M100 111 q8 11 17 4" stroke="#2b2140" stroke-width="3.4" fill="none" stroke-linecap="round"/>
         <path class="mouth m-open" d="M86 114 q14 22 28 0 z" fill="#2b2140"/>
         <path class="mouth m-sad" d="M86 123 q14 -13 28 0" stroke="#2b2140" stroke-width="3.4" fill="none" stroke-linecap="round"/>
@@ -4099,8 +4154,8 @@ function applyLangToDOM(lang) {
       </g>
     </g>
   </svg>`;
-
-  const POKE = [
+  
+  const CAT_POKE = [
     'Miau! Łaskoczesz mnie! 😸',
     'Mrrrau! Kręcę się z radości! 🐾',
     'Hej! Wracamy do ćwiczeń? Razem pobijemy rekord! ✨',
@@ -4108,83 +4163,101 @@ function applyLangToDOM(lang) {
     'Mruuu… ale fajnie! Twój mózg jest niesamowity! 🧠',
     'Głaszcz, głaszcz! Każde głaskanie to +10 do koncentracji! 🐱'
   ];
-
-  function createCat({ size = 'md', pokeLines = POKE } = {}) {
+  
+  function createCat({ size = 'md', pokeLines = CAT_POKE } = {}) {
     const figure = h('button', { class: 'cat-figure', type: 'button', 'aria-label': 'Kot Mruczek – kliknij, żeby pogłaskać', html: CAT_SVG });
     const svg = figure.querySelector('svg');
     const text = h('span', { class: 'bubble-text' });
     const live = h('span', { class: 'sr-only', 'aria-live': 'polite' });
     const bubble = h('div', { class: 'bubble' }, text, live);
     const el = h('div', { class: `cat-wrap cat-${size}` }, figure, bubble);
-
+  
     let typeId = 0, revertT, wasConnected = false, born = Date.now(), dead = false;
-
+    let rafId = 0, lastX = 0, lastY = 0;
+  
     function setMood(m, revertMs = 0) {
       svg.dataset.mood = m;
       clearTimeout(revertT);
       if (revertMs) revertT = setTimeout(() => { svg.dataset.mood = 'happy'; }, revertMs);
     }
-
+  
     async function say(msg, mood = 'happy', { revert = 0, speed = 14 } = {}) {
       const id = ++typeId;
       setMood(mood, revert);
       bubble.classList.add('show');
       const finalMsg = typeof t === "function" ? t(msg) : msg;
-    live.textContent = finalMsg;
-    text.textContent = "";
-    for (let i = 1; i <= finalMsg.length; i++) {
+      live.textContent = finalMsg;
+      text.textContent = "";
+      for (let i = 1; i <= finalMsg.length; i++) {
         if (id !== typeId) return;
         text.textContent = finalMsg.slice(0, i);
         await sleep(speed);
       }
     }
-
+  
     function flash(cls, ms) {
       svg.classList.add(cls);
       setTimeout(() => svg.classList.remove(cls), ms);
     }
-
+  
     function spin() {
       figure.classList.remove('spin'); void figure.offsetWidth;
       figure.classList.add('spin');
       sfx.meow();
     }
-
+  
     figure.addEventListener('click', () => {
       spin();
       say(rand(pokeLines), 'cheer', { revert: 1800 });
     });
-
-    function onMove(e) {
-      if (!el.isConnected) return;
+  
+    function updateLook() {
+      rafId = 0;
+      if (dead || !el.isConnected) return;
       const r = svg.getBoundingClientRect();
-      const dx = e.clientX - (r.left + r.width / 2);
-      const dy = e.clientY - (r.top + r.height * .4);
+      const dx = lastX - (r.left + r.width / 2);
+      const dy = lastY - (r.top + r.height * .4);
       const d = Math.hypot(dx, dy) || 1;
       const k = Math.min(1, d / 220);
       svg.style.setProperty('--px', (dx / d * k * 4).toFixed(2));
       svg.style.setProperty('--py', (dy / d * k * 4).toFixed(2));
     }
+  
+    function onMove(e) {
+      if (e.pointerType === 'touch' || dead || !el.isConnected) return;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      if (!rafId) {
+        rafId = typeof requestAnimationFrame === 'function' ? requestAnimationFrame(updateLook) : (updateLook(), 0);
+      }
+    }
     addEventListener('pointermove', onMove, { passive: true });
-
+  
     (async function idle() {
       while (!dead) {
         await sleep(4500 + Math.random() * 4500);
         if (el.isConnected) wasConnected = true;
         else if (wasConnected || Date.now() - born > 30000) break;
         else continue;
+        if (typeof document !== 'undefined' && document.hidden) continue;
         flash(rand(['ear-twitch', 'tail-fast', 'hop']), 900);
       }
       removeEventListener('pointermove', onMove);
     })();
-
+  
     return {
       el, say, setMood, spin,
       wave(ms = 1800) { flash('wave', ms); },
       hop() { flash('hop', 700); },
       hide() { bubble.classList.remove('show'); typeId++; },
       set pokeLines(l) { pokeLines = l; },
-      destroy() { dead = true; typeId++; removeEventListener('pointermove', onMove); }
+      destroy() {
+        dead = true;
+        typeId++;
+        clearTimeout(revertT);
+        if (rafId && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(rafId);
+        removeEventListener('pointermove', onMove);
+      }
     };
   }
 
@@ -4193,7 +4266,31 @@ function applyLangToDOM(lang) {
      ========================================================================== */
   const TIGER_SVG = `
   <svg class="tiger" viewBox="0 0 200 230" data-mood="happy" aria-hidden="true">
-    <ellipse cx="100" cy="222" rx="56" ry="6" fill="#000" opacity=".25"/>
+    <defs>
+      <radialGradient id="tiger-shadow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#000" stop-opacity=".3"/>
+        <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="tiger-fur" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#ffa94d"/>
+        <stop offset="55%" stop-color="#ff8a2b"/>
+        <stop offset="100%" stop-color="#e8680c"/>
+      </linearGradient>
+      <radialGradient id="tiger-belly" cx="50%" cy="35%" r="65%">
+        <stop offset="0%" stop-color="#fffaf3"/>
+        <stop offset="100%" stop-color="#ffe7cc"/>
+      </radialGradient>
+      <linearGradient id="tiger-crown" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fef08a"/>
+        <stop offset="55%" stop-color="#fbbf24"/>
+        <stop offset="100%" stop-color="#d97706"/>
+      </linearGradient>
+      <radialGradient id="tiger-blush" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#ff5e86" stop-opacity=".7"/>
+        <stop offset="100%" stop-color="#ff5e86" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <ellipse cx="100" cy="222" rx="60" ry="7" fill="url(#tiger-shadow)"/>
     <g class="all">
       <g class="tail">
         <path d="M140 190 C 196 196, 202 128, 172 108" stroke="#ff8a2b" stroke-width="18" fill="none" stroke-linecap="round"/>
@@ -4204,52 +4301,61 @@ function applyLangToDOM(lang) {
         <path d="M172 108 C 168 102, 166 100, 164 98" stroke="#fff5ea" stroke-width="18" fill="none" stroke-linecap="round"/>
       </g>
       <g class="body">
-        <ellipse cx="100" cy="170" rx="54" ry="48" fill="#ff8a2b"/>
-        <ellipse cx="100" cy="180" rx="32" ry="34" fill="#fff5ea"/>
+        <ellipse cx="100" cy="170" rx="54" ry="48" fill="url(#tiger-fur)"/>
+        <ellipse cx="100" cy="180" rx="32" ry="34" fill="url(#tiger-belly)"/>
         <path d="M52 156 l14 4 M48 172 l18 2 M52 188 l14 -2" stroke="#281a17" stroke-width="4.5" stroke-linecap="round"/>
         <path d="M148 156 l-14 4 M152 172 l-18 2 M148 188 l-14 -2" stroke="#281a17" stroke-width="4.5" stroke-linecap="round"/>
       </g>
-      <path class="arm arm-l" d="M62 152 q-14 22 -6 44" stroke="#ff8a2b" stroke-width="17" stroke-linecap="round" fill="none"/>
-      <path class="arm arm-r" d="M138 152 q14 22 6 44" stroke="#ff8a2b" stroke-width="17" stroke-linecap="round" fill="none"/>
-      <ellipse cx="78" cy="214" rx="18" ry="9" fill="#ff8a2b"/>
-      <ellipse cx="122" cy="214" rx="18" ry="9" fill="#ff8a2b"/>
+      <path class="arm arm-l" d="M62 152 q-14 22 -6 44" stroke="url(#tiger-fur)" stroke-width="17" stroke-linecap="round" fill="none"/>
+      <path class="arm arm-r" d="M138 152 q14 22 6 44" stroke="url(#tiger-fur)" stroke-width="17" stroke-linecap="round" fill="none"/>
+      <ellipse cx="78" cy="214" rx="18" ry="9" fill="#e8680c"/>
+      <ellipse cx="122" cy="214" rx="18" ry="9" fill="#e8680c"/>
       <ellipse cx="78" cy="213" rx="10" ry="5" fill="#fff5ea"/>
       <ellipse cx="122" cy="213" rx="10" ry="5" fill="#fff5ea"/>
       <g class="head">
         <g class="ear ear-l">
-          <path d="M46 72 C 34 32, 74 24, 88 52 Z" fill="#ff8a2b"/>
-          <path d="M54 62 C 48 38, 70 34, 78 50 Z" fill="#ff9db0"/>
+          <path d="M46 72 C 34 32, 74 24, 88 52 Z" fill="url(#tiger-fur)"/>
+          <path d="M54 62 C 48 38, 70 34, 78 50 Z" fill="#ff9db5"/>
           <path d="M48 42 C 54 36, 64 34, 70 36" stroke="#281a17" stroke-width="3.5" fill="none" stroke-linecap="round"/>
         </g>
         <g class="ear ear-r">
-          <path d="M154 72 C 166 32, 126 24, 112 52 Z" fill="#ff8a2b"/>
-          <path d="M146 62 C 152 38, 130 34, 122 50 Z" fill="#ff9db0"/>
+          <path d="M154 72 C 166 32, 126 24, 112 52 Z" fill="url(#tiger-fur)"/>
+          <path d="M146 62 C 152 38, 130 34, 122 50 Z" fill="#ff9db5"/>
           <path d="M152 42 C 146 36, 136 34, 130 36" stroke="#281a17" stroke-width="3.5" fill="none" stroke-linecap="round"/>
         </g>
-        <ellipse cx="100" cy="92" rx="62" ry="52" fill="#ff8a2b"/>
-        <path d="M40 92 l-8 8 l8 4 l-6 8 l10 0" fill="#ff8a2b"/>
-        <path d="M160 92 l8 8 l-8 4 l6 8 l-10 0" fill="#ff8a2b"/>
-        <!-- Paski na czole -->
-        <path d="M100 42 v18" stroke="#281a17" stroke-width="5" stroke-linecap="round"/>
-        <path d="M88 47 h24" stroke="#281a17" stroke-width="4.5" stroke-linecap="round"/>
-        <path d="M92 56 h16" stroke="#281a17" stroke-width="4" stroke-linecap="round"/>
+        <!-- Królewska korona Pałacu Pamięci -->
+        <g class="tiger-crown" transform="translate(100 38)">
+          <path d="M-16 6 L-19 -10 L-7 -1 L0 -14 L7 -1 L19 -10 L16 6 Z" fill="url(#tiger-crown)" stroke="#b45309" stroke-width="1.6" stroke-linejoin="round"/>
+          <circle cx="0" cy="-14" r="2.6" fill="#ff5277"/>
+          <circle cx="-19" cy="-10" r="2.2" fill="#3ef0c0"/>
+          <circle cx="19" cy="-10" r="2.2" fill="#3ef0c0"/>
+        </g>
+        <ellipse cx="100" cy="92" rx="62" ry="52" fill="url(#tiger-fur)"/>
+        <ellipse cx="78" cy="56" rx="20" ry="8" fill="#fff" opacity=".2" transform="rotate(-10 78 56)"/>
+        <path d="M40 92 l-9 8 l9 4 l-6 8 l11 0" fill="url(#tiger-fur)"/>
+        <path d="M160 92 l9 8 l-9 4 l6 8 l-11 0" fill="url(#tiger-fur)"/>
+        <!-- Forehead stripes -->
+        <path d="M100 44 v18" stroke="#281a17" stroke-width="5" stroke-linecap="round"/>
+        <path d="M88 49 h24" stroke="#281a17" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M92 58 h16" stroke="#281a17" stroke-width="4" stroke-linecap="round"/>
         <path d="M74 54 l10 8" stroke="#281a17" stroke-width="3.5" stroke-linecap="round"/>
         <path d="M126 54 l-10 8" stroke="#281a17" stroke-width="3.5" stroke-linecap="round"/>
-        <!-- Paski na policzkach -->
+        <!-- Cheek stripes -->
         <path d="M48 84 l14 4 M46 94 l16 2" stroke="#281a17" stroke-width="4" stroke-linecap="round"/>
         <path d="M152 84 l-14 4 M154 94 l-16 2" stroke="#281a17" stroke-width="4" stroke-linecap="round"/>
-        <ellipse cx="100" cy="112" rx="34" ry="22" fill="#fff5ea"/>
-        <circle cx="66" cy="108" r="9" fill="#ff708f" opacity=".6"/>
-        <circle cx="134" cy="108" r="9" fill="#ff708f" opacity=".6"/>
+        <ellipse cx="100" cy="112" rx="34" ry="22" fill="url(#tiger-belly)"/>
+        <circle cx="66" cy="108" r="11" fill="url(#tiger-blush)"/>
+        <circle cx="134" cy="108" r="11" fill="url(#tiger-blush)"/>
         <g class="eyes">
-          <g class="eye-slot" transform="translate(76 90)"><g class="eye"><ellipse rx="11" ry="14" fill="#281a17"/><g class="pupil"><circle cx="3" cy="-5" r="4.6" fill="#fff"/><circle cx="-3" cy="4" r="2.2" fill="#fff" opacity=".85"/><circle cx="0" cy="1" r="1.3" fill="#fff" opacity=".9"/></g></g></g>
-          <g class="eye-slot" transform="translate(124 90)"><g class="eye"><ellipse rx="11" ry="14" fill="#281a17"/><g class="pupil"><circle cx="3" cy="-5" r="4.6" fill="#fff"/><circle cx="-3" cy="4" r="2.2" fill="#fff" opacity=".85"/><circle cx="0" cy="1" r="1.3" fill="#fff" opacity=".9"/></g></g></g>
+          <g class="eye-slot" transform="translate(76 90)"><g class="eye"><ellipse rx="11.5" ry="14.5" fill="#281a17"/><ellipse rx="9.5" ry="12" fill="none" stroke="#fbbf24" stroke-width="1.3" opacity=".55"/><g class="pupil"><circle cx="3" cy="-5" r="4.8" fill="#fff"/><circle cx="-3" cy="4" r="2.2" fill="#fff" opacity=".85"/><circle cx="0" cy="1" r="1.3" fill="#fff" opacity=".95"/></g></g></g>
+          <g class="eye-slot" transform="translate(124 90)"><g class="eye"><ellipse rx="11.5" ry="14.5" fill="#281a17"/><ellipse rx="9.5" ry="12" fill="none" stroke="#fbbf24" stroke-width="1.3" opacity=".55"/><g class="pupil"><circle cx="3" cy="-5" r="4.8" fill="#fff"/><circle cx="-3" cy="4" r="2.2" fill="#fff" opacity=".85"/><circle cx="0" cy="1" r="1.3" fill="#fff" opacity=".95"/></g></g></g>
         </g>
         <g class="eyes-closed" fill="none" stroke="#281a17" stroke-width="5" stroke-linecap="round">
           <path d="M64 94 Q76 78 88 94"/>
           <path d="M112 94 Q124 78 136 94"/>
         </g>
         <path d="M92 104 h16 l-8 8 z" fill="#ff6f8c"/>
+        <circle cx="97" cy="106" r="1.2" fill="#fff" opacity=".7"/>
         <g stroke="#281a17" stroke-width="2.2" stroke-linecap="round" opacity=".6">
           <path d="M62 108 l-26 -3 M62 114 l-28 4 M62 120 l-24 10"/>
           <path d="M138 108 l26 -3 M138 114 l28 4 M138 120 l24 10"/>
@@ -4265,7 +4371,7 @@ function applyLangToDOM(lang) {
       </g>
     </g>
   </svg>`;
-
+  
   const TIGER_POKE = [
     'Rawrr! Jestem Leon – Twój przewodnik po Pałacu Pamięci! 🐯',
     'Wiesz, że starożytni mówcy pamiętali wielogodzinne mowy dzięki loci?',
@@ -4274,7 +4380,7 @@ function applyLangToDOM(lang) {
     'Twój mózg to zamek z nieograniczoną liczbą pokoi. Wykorzystaj go! ✨',
     'Tygrysia pamięć nigdy nie zawodzi! Leon trzyma za Ciebie kciuki! 🐾'
   ];
-
+  
   function createTiger({ size = 'md', pokeLines = TIGER_POKE } = {}) {
     const figure = h('button', {
       class: 'tiger-figure',
@@ -4287,82 +4393,104 @@ function applyLangToDOM(lang) {
     const live = h('span', { class: 'sr-only', 'aria-live': 'polite' });
     const bubble = h('div', { class: 'bubble' }, text, live);
     const el = h('div', { class: `tiger-wrap tiger-${size}` }, figure, bubble);
-
+  
     let typeId = 0, revertT, dead = false, wasConnected = false, born = Date.now();
-
+    let rafId = 0, lastX = 0, lastY = 0;
+  
     function setMood(m, revertMs = 0) {
       svg.dataset.mood = m;
       clearTimeout(revertT);
       if (revertMs) revertT = setTimeout(() => { svg.dataset.mood = 'happy'; }, revertMs);
     }
-
+  
     async function say(msg, mood = 'happy', { revert = 0, speed = 14 } = {}) {
       const id = ++typeId;
       setMood(mood, revert);
       bubble.classList.add('show');
       const finalMsg = typeof t === "function" ? t(msg) : msg;
-    live.textContent = finalMsg;
-    text.textContent = "";
-    for (let i = 1; i <= finalMsg.length; i++) {
+      live.textContent = finalMsg;
+      text.textContent = "";
+      for (let i = 1; i <= finalMsg.length; i++) {
         if (id !== typeId) return;
         text.textContent = finalMsg.slice(0, i);
         await sleep(speed);
       }
     }
-
+  
     function flash(cls, ms) {
       svg.classList.add(cls);
       setTimeout(() => svg.classList.remove(cls), ms);
     }
-
+  
     function spin() {
       figure.classList.remove('spin'); void figure.offsetWidth;
       figure.classList.add('spin');
       sfx.roar?.();
     }
-
+  
     function roar() {
       setMood('roar', 1500);
       figure.classList.remove('hop'); void figure.offsetWidth;
       figure.classList.add('hop');
       sfx.roar?.();
     }
-
+  
     figure.addEventListener('click', () => {
       spin();
       say(rand(pokeLines), 'cheer', { revert: 2000 });
     });
-
-    function onMove(e) {
-      if (!el.isConnected) return;
+  
+    function updateLook() {
+      rafId = 0;
+      if (dead || !el.isConnected) return;
       const r = svg.getBoundingClientRect();
-      const dx = e.clientX - (r.left + r.width / 2);
-      const dy = e.clientY - (r.top + r.height * .4);
+      const dx = lastX - (r.left + r.width / 2);
+      const dy = lastY - (r.top + r.height * .4);
       const d = Math.hypot(dx, dy) || 1;
       const k = Math.min(1, d / 220);
       svg.style.setProperty('--px', (dx / d * k * 4).toFixed(2));
       svg.style.setProperty('--py', (dy / d * k * 4).toFixed(2));
     }
+  
+    function onMove(e) {
+      if (e.pointerType === 'touch' || dead || !el.isConnected) return;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      if (!rafId) {
+        rafId = typeof requestAnimationFrame === 'function' ? requestAnimationFrame(updateLook) : (updateLook(), 0);
+      }
+    }
     addEventListener('pointermove', onMove, { passive: true });
-
+  
     (async function idle() {
       while (!dead) {
         await sleep(4500 + Math.random() * 4500);
         if (el.isConnected) wasConnected = true;
         else if (wasConnected || Date.now() - born > 30000) break;
         else continue;
-        const pick = rand(['ear-twitch', 'tail-fast', 'hop']);
-        flash(pick, 900);
+        if (typeof document !== 'undefined' && document.hidden) continue;
+        flash(rand(['ear-twitch', 'tail-fast', 'hop']), 900);
       }
       removeEventListener('pointermove', onMove);
     })();
-
+  
     return {
-      el, svg, say, setMood, spin, roar,
+      el,
+      svg,
+      say,
+      setMood,
+      spin,
+      roar,
       wave(ms = 1800) { flash('wave', ms); },
       hop() { flash('hop', 700); },
       hide() { bubble.classList.remove('show'); typeId++; },
-      destroy() { dead = true; typeId++; clearTimeout(revertT); removeEventListener('pointermove', onMove); }
+      destroy() {
+        dead = true;
+        typeId++;
+        clearTimeout(revertT);
+        if (rafId && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(rafId);
+        removeEventListener('pointermove', onMove);
+      }
     };
   }
 
@@ -6269,48 +6397,80 @@ function applyLangToDOM(lang) {
 
 const FOX_SVG = `
 <svg class="fox" viewBox="0 0 200 230" data-mood="happy" aria-hidden="true">
-  <ellipse cx="100" cy="222" rx="56" ry="6" fill="#000" opacity=".25"/>
+  <defs>
+    <radialGradient id="fox-shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000" stop-opacity=".3"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fox-fur" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ff8c4b"/>
+      <stop offset="55%" stop-color="#ff6b35"/>
+      <stop offset="100%" stop-color="#d84315"/>
+    </linearGradient>
+    <linearGradient id="fox-tail" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d84315"/>
+      <stop offset="100%" stop-color="#ff8c4b"/>
+    </linearGradient>
+    <radialGradient id="fox-cream" cx="50%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#fffaf3"/>
+      <stop offset="100%" stop-color="#ffe8d6"/>
+    </radialGradient>
+    <linearGradient id="fox-scarf" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0ea5e9"/>
+      <stop offset="50%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <radialGradient id="fox-blush" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff5e86" stop-opacity=".7"/>
+      <stop offset="100%" stop-color="#ff5e86" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="100" cy="222" rx="60" ry="7" fill="url(#fox-shadow)"/>
   <g class="all">
     <!-- Ogon z białym pędzelkiem -->
     <g class="tail">
-      <path d="M140 190 C 205 200, 215 120, 175 95" stroke="#ff6b35" stroke-width="26" fill="none" stroke-linecap="round"/>
-      <path d="M175 95 C 168 90, 162 86, 155 82" stroke="#fff6ed" stroke-width="22" fill="none" stroke-linecap="round"/>
+      <path d="M140 190 C 205 200, 215 120, 175 95" stroke="url(#fox-tail)" stroke-width="26" fill="none" stroke-linecap="round"/>
+      <path d="M175 95 C 168 90, 162 86, 155 82" stroke="#fff8f0" stroke-width="22" fill="none" stroke-linecap="round"/>
     </g>
     <!-- Ciało liska -->
     <g class="body">
-      <ellipse cx="100" cy="170" rx="52" ry="48" fill="#ff6b35"/>
-      <ellipse cx="100" cy="178" rx="28" ry="34" fill="#fff6ed"/>
+      <ellipse cx="100" cy="170" rx="52" ry="48" fill="url(#fox-fur)"/>
+      <ellipse cx="100" cy="178" rx="28" ry="34" fill="url(#fox-cream)"/>
     </g>
+    <!-- Apaszka detektywa/odkrywcy -->
+    <path d="M68 136 Q100 150 132 136 L112 152 Q100 156 88 152 Z" fill="url(#fox-scarf)"/>
+    <circle cx="100" cy="147" r="4.5" fill="#fbbf24" stroke="#0369a1" stroke-width="1.2"/>
     <!-- Łapki w czarnych skarpetkach -->
-    <path class="arm arm-l" d="M62 152 q-14 22 -6 44" stroke="#ff6b35" stroke-width="17" stroke-linecap="round" fill="none"/>
-    <path class="arm arm-r" d="M138 152 q14 22 6 44" stroke="#ff6b35" stroke-width="17" stroke-linecap="round" fill="none"/>
+    <path class="arm arm-l" d="M62 152 q-14 22 -6 44" stroke="url(#fox-fur)" stroke-width="17" stroke-linecap="round" fill="none"/>
+    <path class="arm arm-r" d="M138 152 q14 22 6 44" stroke="url(#fox-fur)" stroke-width="17" stroke-linecap="round" fill="none"/>
     <ellipse cx="78" cy="214" rx="17" ry="9" fill="#2b1b17"/>
     <ellipse cx="122" cy="214" rx="17" ry="9" fill="#2b1b17"/>
+    <ellipse cx="78" cy="213" rx="7" ry="3.5" fill="#52372f"/>
+    <ellipse cx="122" cy="213" rx="7" ry="3.5" fill="#52372f"/>
     <!-- Głowa liska -->
     <g class="head">
-      <!-- Uszy ze spiczastymi czarnymi końcówkami -->
       <g class="ear ear-l">
-        <path d="M42 74 L32 16 L84 48 Z" fill="#ff6b35"/>
+        <path d="M42 74 L32 16 L84 48 Z" fill="url(#fox-fur)"/>
         <path d="M38 42 L32 16 L54 32 Z" fill="#2b1b17"/>
-        <path d="M48 64 L40 28 L72 48 Z" fill="#ff9db0"/>
+        <path d="M48 64 L40 28 L72 48 Z" fill="#ff9db5"/>
       </g>
       <g class="ear ear-r">
-        <path d="M158 74 L168 16 L116 48 Z" fill="#ff6b35"/>
+        <path d="M158 74 L168 16 L116 48 Z" fill="url(#fox-fur)"/>
         <path d="M162 42 L168 16 L146 32 Z" fill="#2b1b17"/>
-        <path d="M152 64 L160 28 L128 48 Z" fill="#ff9db0"/>
+        <path d="M152 64 L160 28 L128 48 Z" fill="#ff9db5"/>
       </g>
-      <!-- Kształt głowy i puszyste policzki -->
-      <ellipse cx="100" cy="92" rx="60" ry="50" fill="#ff6b35"/>
-      <path d="M42 90 l-14 12 l14 4 l-10 12 l18 -4" fill="#ff6b35"/>
-      <path d="M158 90 l14 12 l-14 4 l10 12 l-18 -4" fill="#ff6b35"/>
+      <ellipse cx="100" cy="92" rx="60" ry="50" fill="url(#fox-fur)"/>
+      <ellipse cx="82" cy="56" rx="20" ry="8" fill="#fff" opacity=".2" transform="rotate(-10 82 56)"/>
+      <path d="M42 90 l-14 12 l14 4 l-10 12 l18 -4" fill="url(#fox-fur)"/>
+      <path d="M158 90 l14 12 l-14 4 l10 12 l-18 -4" fill="url(#fox-fur)"/>
       <!-- Białe policzki i pyszczek -->
-      <path d="M48 94 Q 100 70 152 94 Q 100 134 48 94 Z" fill="#fff6ed"/>
-      <circle cx="64" cy="106" r="9" fill="#ff708f" opacity=".6"/>
-      <circle cx="136" cy="106" r="9" fill="#ff708f" opacity=".6"/>
+      <path d="M48 94 Q 100 70 152 94 Q 100 134 48 94 Z" fill="url(#fox-cream)"/>
+      <circle cx="64" cy="106" r="11" fill="url(#fox-blush)"/>
+      <circle cx="136" cy="106" r="11" fill="url(#fox-blush)"/>
       <!-- Oczy w bezpiecznych slotach -->
       <g class="eyes">
-        <g class="eye-slot" transform="translate(76 90)"><g class="eye"><ellipse rx="11" ry="14" fill="#2b1b17"/><g class="pupil"><circle cx="3" cy="-5" r="4.6" fill="#fff"/><circle cx="-3" cy="4" r="2.2" fill="#fff" opacity=".85"/><circle cx="0" cy="1" r="1.3" fill="#fff" opacity=".9"/></g></g></g>
-        <g class="eye-slot" transform="translate(124 90)"><g class="eye"><ellipse rx="11" ry="14" fill="#2b1b17"/><g class="pupil"><circle cx="3" cy="-5" r="4.6" fill="#fff"/><circle cx="-3" cy="4" r="2.2" fill="#fff" opacity=".85"/><circle cx="0" cy="1" r="1.3" fill="#fff" opacity=".9"/></g></g></g>
+        <g class="eye-slot" transform="translate(76 90)"><g class="eye"><ellipse rx="11.5" ry="14.5" fill="#2b1b17"/><ellipse rx="9.5" ry="12" fill="none" stroke="#f59e0b" stroke-width="1.3" opacity=".55"/><g class="pupil"><circle cx="3" cy="-5" r="4.8" fill="#fff"/><circle cx="-3" cy="4" r="2.2" fill="#fff" opacity=".85"/><circle cx="0" cy="1" r="1.3" fill="#fff" opacity=".95"/></g></g></g>
+        <g class="eye-slot" transform="translate(124 90)"><g class="eye"><ellipse rx="11.5" ry="14.5" fill="#2b1b17"/><ellipse rx="9.5" ry="12" fill="none" stroke="#f59e0b" stroke-width="1.3" opacity=".55"/><g class="pupil"><circle cx="3" cy="-5" r="4.8" fill="#fff"/><circle cx="-3" cy="4" r="2.2" fill="#fff" opacity=".85"/><circle cx="0" cy="1" r="1.3" fill="#fff" opacity=".95"/></g></g></g>
       </g>
       <g class="eyes-closed" fill="none" stroke="#2b1b17" stroke-width="5" stroke-linecap="round">
         <path d="M64 94 Q76 78 88 94"/>
@@ -6318,6 +6478,7 @@ const FOX_SVG = `
       </g>
       <!-- Nosek i uśmiech -->
       <path d="M94 105 h12 l-6 7 z" fill="#2b1b17"/>
+      <circle cx="97" cy="106.5" r="1.2" fill="#fff" opacity=".7"/>
       <path class="mouth m-smile" d="M100 112 q-8 9 -16 3 M100 112 q8 9 16 3" stroke="#2b1b17" stroke-width="3" fill="none" stroke-linecap="round"/>
       <path class="mouth m-open" d="M88 114 q12 20 24 0 z" fill="#2b1b17"/>
       <path class="mouth m-sad" d="M88 122 q12 -12 24 0" stroke="#2b1b17" stroke-width="3" fill="none" stroke-linecap="round"/>
@@ -6349,6 +6510,7 @@ function createFox({ size = 'md', pokeLines = FOX_POKE } = {}) {
   const el = h('div', { class: `fox-wrap fox-${size}` }, figure, bubble);
 
   let typeId = 0, revertT, dead = false;
+  let rafId = 0, lastX = 0, lastY = 0;
 
   function setMood(m, revertMs = 0) {
     svg.dataset.mood = m;
@@ -6386,15 +6548,25 @@ function createFox({ size = 'md', pokeLines = FOX_POKE } = {}) {
     say(rand(pokeLines), 'cheer', { revert: 2000 });
   });
 
-  function onMove(e) {
-    if (!el.isConnected) return;
+  function updateLook() {
+    rafId = 0;
+    if (dead || !el.isConnected) return;
     const r = svg.getBoundingClientRect();
-    const dx = e.clientX - (r.left + r.width / 2);
-    const dy = e.clientY - (r.top + r.height * .4);
+    const dx = lastX - (r.left + r.width / 2);
+    const dy = lastY - (r.top + r.height * .4);
     const d = Math.hypot(dx, dy) || 1;
     const k = Math.min(1, d / 220);
     svg.style.setProperty('--px', (dx / d * k * 4).toFixed(2));
     svg.style.setProperty('--py', (dy / d * k * 4).toFixed(2));
+  }
+
+  function onMove(e) {
+    if (e.pointerType === 'touch' || dead || !el.isConnected) return;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    if (!rafId) {
+      rafId = typeof requestAnimationFrame === 'function' ? requestAnimationFrame(updateLook) : (updateLook(), 0);
+    }
   }
   addEventListener('pointermove', onMove, { passive: true });
 
@@ -6402,6 +6574,7 @@ function createFox({ size = 'md', pokeLines = FOX_POKE } = {}) {
     while (!dead) {
       await sleep(rand([3500, 5000, 6500]));
       if (dead || !el.isConnected) continue;
+      if (typeof document !== 'undefined' && document.hidden) continue;
       const pick = rand(['ear-twitch', 'tail-fast', 'hop']);
       flash(pick, 800);
     }
@@ -6419,6 +6592,7 @@ function createFox({ size = 'md', pokeLines = FOX_POKE } = {}) {
       dead = true;
       typeId++;
       clearTimeout(revertT);
+      if (rafId && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(rafId);
       removeEventListener('pointermove', onMove);
       el.remove();
     }
@@ -6431,19 +6605,45 @@ function createFox({ size = 'md', pokeLines = FOX_POKE } = {}) {
 
 const OWL_SVG = `
 <svg class="owl" viewBox="0 0 200 230" data-mood="happy" aria-hidden="true">
-  <ellipse cx="100" cy="222" rx="54" ry="6" fill="#000" opacity=".25"/>
+  <defs>
+    <radialGradient id="owl-shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000" stop-opacity=".3"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="owl-body" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#a56c3b"/>
+      <stop offset="60%" stop-color="#8d5b32"/>
+      <stop offset="100%" stop-color="#6b401c"/>
+    </linearGradient>
+    <linearGradient id="owl-wing" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#814e26"/>
+      <stop offset="100%" stop-color="#5c3516"/>
+    </linearGradient>
+    <radialGradient id="owl-belly" cx="50%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#fffaf0"/>
+      <stop offset="100%" stop-color="#fce8c8"/>
+    </radialGradient>
+    <linearGradient id="owl-cap" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b2d66"/>
+      <stop offset="100%" stop-color="#1e1738"/>
+    </linearGradient>
+    <radialGradient id="owl-blush" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff5e86" stop-opacity=".7"/>
+      <stop offset="100%" stop-color="#ff5e86" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="100" cy="222" rx="58" ry="7" fill="url(#owl-shadow)"/>
   <g class="all">
     <!-- Ciało sówki -->
     <g class="body">
-      <ellipse cx="100" cy="155" rx="56" ry="58" fill="#8d5b32"/>
-      <ellipse cx="100" cy="165" rx="36" ry="42" fill="#fff4e0"/>
-      <!-- Piórka na brzuszku -->
+      <ellipse cx="100" cy="155" rx="56" ry="58" fill="url(#owl-body)"/>
+      <ellipse cx="100" cy="165" rx="36" ry="42" fill="url(#owl-belly)"/>
       <path d="M90 148 q10 6 20 0 M84 162 q16 8 32 0 M88 176 q12 7 24 0" stroke="#c99763" stroke-width="2.8" fill="none" stroke-linecap="round"/>
     </g>
     <!-- Skrzydła sówki -->
     <g class="wings">
-      <ellipse class="arm arm-l" cx="50" cy="155" rx="14" ry="38" fill="#734520" transform="rotate(12 50 155)"/>
-      <ellipse class="arm arm-r" cx="150" cy="155" rx="14" ry="38" fill="#734520" transform="rotate(-12 150 155)"/>
+      <ellipse class="arm arm-l" cx="50" cy="155" rx="14" ry="38" fill="url(#owl-wing)" transform="rotate(12 50 155)"/>
+      <ellipse class="arm arm-r" cx="150" cy="155" rx="14" ry="38" fill="url(#owl-wing)" transform="rotate(-12 150 155)"/>
     </g>
     <!-- Pazurki -->
     <g fill="#f59e0b">
@@ -6453,29 +6653,36 @@ const OWL_SVG = `
     </g>
     <!-- Głowa sówki -->
     <g class="head">
-      <!-- Piórowe uszka na czubku głowy -->
       <g class="ear ear-l">
-        <path d="M52 64 L36 24 L76 46 Z" fill="#734520"/>
+        <path d="M52 64 L36 24 L76 46 Z" fill="url(#owl-wing)"/>
         <path d="M50 56 L40 32 L66 46 Z" fill="#ffd699"/>
       </g>
       <g class="ear ear-r">
-        <path d="M148 64 L164 24 L124 46 Z" fill="#734520"/>
+        <path d="M148 64 L164 24 L124 46 Z" fill="url(#owl-wing)"/>
         <path d="M150 56 L160 32 L134 46 Z" fill="#ffd699"/>
       </g>
-      <ellipse cx="100" cy="92" rx="60" ry="50" fill="#8d5b32"/>
+      <ellipse cx="100" cy="92" rx="60" ry="50" fill="url(#owl-body)"/>
+      <!-- Biret profesorski -->
+      <g class="owl-cap" transform="translate(100 42) rotate(-6)">
+        <path d="M-18 6 L18 6 L14 -4 L-14 -4 Z" fill="#2d2252"/>
+        <polygon points="-32,-5 0,-15 32,-5 0,5" fill="url(#owl-cap)" stroke="#6d56b8" stroke-width="1.2"/>
+        <path d="M24 -3 Q29 4 27 14" stroke="#fbbf24" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <circle cx="27" cy="15" r="2.8" fill="#fbbf24"/>
+      </g>
       <!-- Jasna maska twarzowa -->
-      <path d="M60 88 C 60 70, 96 70, 100 86 C 104 70, 140 70, 140 88 C 140 114, 100 128, 100 128 C 100 128, 60 114, 60 88 Z" fill="#fff4e0"/>
-      <!-- Złote profesorskie okulary -->
+      <path d="M60 88 C 60 70, 96 70, 100 86 C 104 70, 140 70, 140 88 C 140 114, 100 128, 100 128 C 100 128, 60 114, 60 88 Z" fill="url(#owl-belly)"/>
+      <!-- Złote profesorskie okulary z odblaskiem -->
       <circle cx="76" cy="90" r="22" stroke="#f59e0b" stroke-width="4.5" fill="none"/>
       <circle cx="124" cy="90" r="22" stroke="#f59e0b" stroke-width="4.5" fill="none"/>
+      <path d="M62 82 L72 72 M110 82 L120 72" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".28"/>
       <path d="M98 90 h4" stroke="#f59e0b" stroke-width="4.5"/>
       <!-- Rumieńce -->
-      <circle cx="58" cy="106" r="8" fill="#ff708f" opacity=".6"/>
-      <circle cx="142" cy="106" r="8" fill="#ff708f" opacity=".6"/>
+      <circle cx="58" cy="106" r="10" fill="url(#owl-blush)"/>
+      <circle cx="142" cy="106" r="10" fill="url(#owl-blush)"/>
       <!-- Oczy w bezpiecznych slotach -->
       <g class="eyes">
-        <g class="eye-slot" transform="translate(76 90)"><g class="eye"><ellipse rx="11" ry="14" fill="#2b1b17"/><g class="pupil"><circle cx="3" cy="-5" r="4.6" fill="#fff"/><circle cx="-3" cy="4" r="2.2" fill="#fff" opacity=".85"/><circle cx="0" cy="1" r="1.3" fill="#fff" opacity=".9"/></g></g></g>
-        <g class="eye-slot" transform="translate(124 90)"><g class="eye"><ellipse rx="11" ry="14" fill="#2b1b17"/><g class="pupil"><circle cx="3" cy="-5" r="4.6" fill="#fff"/><circle cx="-3" cy="4" r="2.2" fill="#fff" opacity=".85"/><circle cx="0" cy="1" r="1.3" fill="#fff" opacity=".9"/></g></g></g>
+        <g class="eye-slot" transform="translate(76 90)"><g class="eye"><ellipse rx="11.5" ry="14.5" fill="#2b1b17"/><ellipse rx="9.5" ry="12" fill="none" stroke="#fbbf24" stroke-width="1.4" opacity=".65"/><g class="pupil"><circle cx="3" cy="-5" r="4.8" fill="#fff"/><circle cx="-3" cy="4" r="2.2" fill="#fff" opacity=".85"/><circle cx="0" cy="1" r="1.3" fill="#fff" opacity=".95"/></g></g></g>
+        <g class="eye-slot" transform="translate(124 90)"><g class="eye"><ellipse rx="11.5" ry="14.5" fill="#2b1b17"/><ellipse rx="9.5" ry="12" fill="none" stroke="#fbbf24" stroke-width="1.4" opacity=".65"/><g class="pupil"><circle cx="3" cy="-5" r="4.8" fill="#fff"/><circle cx="-3" cy="4" r="2.2" fill="#fff" opacity=".85"/><circle cx="0" cy="1" r="1.3" fill="#fff" opacity=".95"/></g></g></g>
       </g>
       <g class="eyes-closed" fill="none" stroke="#2b1b17" stroke-width="5" stroke-linecap="round">
         <path d="M66 94 Q76 82 86 94"/>
@@ -6483,6 +6690,7 @@ const OWL_SVG = `
       </g>
       <!-- Dzióbek sówki -->
       <path d="M94 98 L106 98 L100 112 Z" fill="#f59e0b"/>
+      <path d="M97 100 L100 100 L99 105 Z" fill="#fde68a" opacity=".7"/>
       <path class="mouth m-smile" d="M100 114 q0 4 0 4" stroke="#d97706" stroke-width="3" fill="none" stroke-linecap="round"/>
       <path class="mouth m-open" d="M95 110 q5 12 10 0 z" fill="#734520"/>
       <path class="mouth m-sad" d="M95 114 q5 -8 10 0" stroke="#734520" stroke-width="3" fill="none" stroke-linecap="round"/>
@@ -6514,6 +6722,7 @@ function createOwl({ size = 'md', pokeLines = OWL_POKE } = {}) {
   const el = h('div', { class: `owl-wrap owl-${size}` }, figure, bubble);
 
   let typeId = 0, revertT, dead = false;
+  let rafId = 0, lastX = 0, lastY = 0;
 
   function setMood(m, revertMs = 0) {
     svg.dataset.mood = m;
@@ -6551,15 +6760,25 @@ function createOwl({ size = 'md', pokeLines = OWL_POKE } = {}) {
     say(rand(pokeLines), 'cheer', { revert: 2000 });
   });
 
-  function onMove(e) {
-    if (!el.isConnected) return;
+  function updateLook() {
+    rafId = 0;
+    if (dead || !el.isConnected) return;
     const r = svg.getBoundingClientRect();
-    const dx = e.clientX - (r.left + r.width / 2);
-    const dy = e.clientY - (r.top + r.height * .4);
+    const dx = lastX - (r.left + r.width / 2);
+    const dy = lastY - (r.top + r.height * .4);
     const d = Math.hypot(dx, dy) || 1;
     const k = Math.min(1, d / 220);
     svg.style.setProperty('--px', (dx / d * k * 4).toFixed(2));
     svg.style.setProperty('--py', (dy / d * k * 4).toFixed(2));
+  }
+
+  function onMove(e) {
+    if (e.pointerType === 'touch' || dead || !el.isConnected) return;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    if (!rafId) {
+      rafId = typeof requestAnimationFrame === 'function' ? requestAnimationFrame(updateLook) : (updateLook(), 0);
+    }
   }
   addEventListener('pointermove', onMove, { passive: true });
 
@@ -6567,6 +6786,7 @@ function createOwl({ size = 'md', pokeLines = OWL_POKE } = {}) {
     while (!dead) {
       await sleep(rand([3500, 5000, 6500]));
       if (dead || !el.isConnected) continue;
+      if (typeof document !== 'undefined' && document.hidden) continue;
       const pick = rand(['ear-twitch', 'hop']);
       flash(pick, 800);
     }
@@ -6584,6 +6804,7 @@ function createOwl({ size = 'md', pokeLines = OWL_POKE } = {}) {
       dead = true;
       typeId++;
       clearTimeout(revertT);
+      if (rafId && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(rafId);
       removeEventListener('pointermove', onMove);
       el.remove();
     }
@@ -6596,7 +6817,35 @@ function createOwl({ size = 'md', pokeLines = OWL_POKE } = {}) {
 
 const PARROT_SVG = `
 <svg class="parrot" viewBox="0 0 200 230" data-mood="happy" aria-hidden="true">
-  <ellipse cx="100" cy="222" rx="54" ry="6" fill="#000" opacity=".25"/>
+  <defs>
+    <radialGradient id="parrot-shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000" stop-opacity=".3"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="parrot-body" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#45e6d6"/>
+      <stop offset="55%" stop-color="#2ec4b6"/>
+      <stop offset="100%" stop-color="#0f9688"/>
+    </linearGradient>
+    <radialGradient id="parrot-belly" cx="50%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#ffe169"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </radialGradient>
+    <linearGradient id="parrot-wing" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00c4eb"/>
+      <stop offset="70%" stop-color="#0096c7"/>
+      <stop offset="100%" stop-color="#023e8a"/>
+    </linearGradient>
+    <linearGradient id="parrot-beak" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ff7582"/>
+      <stop offset="100%" stop-color="#e11d48"/>
+    </linearGradient>
+    <radialGradient id="parrot-blush" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff5964" stop-opacity=".68"/>
+      <stop offset="100%" stop-color="#ff5964" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="100" cy="222" rx="58" ry="7" fill="url(#parrot-shadow)"/>
   <g class="all">
     <!-- Kolorowy ogon papużki -->
     <g class="tail">
@@ -6605,13 +6854,13 @@ const PARROT_SVG = `
     </g>
     <!-- Ciało papużki -->
     <g class="body">
-      <ellipse cx="100" cy="162" rx="52" ry="52" fill="#2ec4b6"/>
-      <ellipse cx="100" cy="170" rx="32" ry="38" fill="#ffb703"/>
+      <ellipse cx="100" cy="162" rx="52" ry="52" fill="url(#parrot-body)"/>
+      <ellipse cx="100" cy="170" rx="32" ry="38" fill="url(#parrot-belly)"/>
     </g>
     <!-- Skrzydełka -->
     <g class="wings">
-      <ellipse class="arm arm-l" cx="52" cy="158" rx="14" ry="36" fill="#00b4d8" transform="rotate(10 52 158)"/>
-      <ellipse class="arm arm-r" cx="148" cy="158" rx="14" ry="36" fill="#00b4d8" transform="rotate(-10 148 158)"/>
+      <ellipse class="arm arm-l" cx="52" cy="158" rx="14" ry="36" fill="url(#parrot-wing)" transform="rotate(10 52 158)"/>
+      <ellipse class="arm arm-r" cx="148" cy="158" rx="14" ry="36" fill="url(#parrot-wing)" transform="rotate(-10 148 158)"/>
     </g>
     <!-- Nóżki -->
     <g fill="#ff5964">
@@ -6619,32 +6868,33 @@ const PARROT_SVG = `
     </g>
     <!-- Głowa z czubkiem z piórek -->
     <g class="head">
-      <!-- Czubek na głowie (irokez) -->
       <g class="ear ear-l">
         <path d="M90 42 C 80 14, 94 8, 98 34" stroke="#ff5964" stroke-width="8" fill="none" stroke-linecap="round"/>
         <path d="M102 42 C 102 10, 114 8, 110 34" stroke="#ffb703" stroke-width="7" fill="none" stroke-linecap="round"/>
         <path d="M112 44 C 122 18, 130 16, 120 38" stroke="#00b4d8" stroke-width="6" fill="none" stroke-linecap="round"/>
       </g>
-      <ellipse cx="100" cy="92" rx="58" ry="48" fill="#2ec4b6"/>
+      <ellipse cx="100" cy="92" rx="58" ry="48" fill="url(#parrot-body)"/>
+      <ellipse cx="82" cy="54" rx="18" ry="7" fill="#fff" opacity=".24" transform="rotate(-10 82 54)"/>
       <!-- Białe obwódki wokół oczu -->
       <ellipse cx="76" cy="90" rx="20" ry="22" fill="#fffef5"/>
       <ellipse cx="124" cy="90" rx="20" ry="22" fill="#fffef5"/>
-      <circle cx="56" cy="106" r="8" fill="#ff5964" opacity=".55"/>
-      <circle cx="144" cy="106" r="8" fill="#ff5964" opacity=".55"/>
+      <circle cx="56" cy="106" r="10" fill="url(#parrot-blush)"/>
+      <circle cx="144" cy="106" r="10" fill="url(#parrot-blush)"/>
       <!-- Oczy w bezpiecznych slotach -->
       <g class="eyes">
-        <g class="eye-slot" transform="translate(76 90)"><g class="eye"><ellipse rx="11" ry="14" fill="#2b1b17"/><g class="pupil"><circle cx="3" cy="-5" r="4.6" fill="#fff"/><circle cx="-3" cy="4" r="2.2" fill="#fff" opacity=".85"/><circle cx="0" cy="1" r="1.3" fill="#fff" opacity=".9"/></g></g></g>
-        <g class="eye-slot" transform="translate(124 90)"><g class="eye"><ellipse rx="11" ry="14" fill="#2b1b17"/><g class="pupil"><circle cx="3" cy="-5" r="4.6" fill="#fff"/><circle cx="-3" cy="4" r="2.2" fill="#fff" opacity=".85"/><circle cx="0" cy="1" r="1.3" fill="#fff" opacity=".9"/></g></g></g>
+        <g class="eye-slot" transform="translate(76 90)"><g class="eye"><ellipse rx="11.5" ry="14.5" fill="#2b1b17"/><ellipse rx="9.5" ry="12" fill="none" stroke="#00b4d8" stroke-width="1.3" opacity=".6"/><g class="pupil"><circle cx="3" cy="-5" r="4.8" fill="#fff"/><circle cx="-3" cy="4" r="2.2" fill="#fff" opacity=".85"/><circle cx="0" cy="1" r="1.3" fill="#fff" opacity=".95"/></g></g></g>
+        <g class="eye-slot" transform="translate(124 90)"><g class="eye"><ellipse rx="11.5" ry="14.5" fill="#2b1b17"/><ellipse rx="9.5" ry="12" fill="none" stroke="#00b4d8" stroke-width="1.3" opacity=".6"/><g class="pupil"><circle cx="3" cy="-5" r="4.8" fill="#fff"/><circle cx="-3" cy="4" r="2.2" fill="#fff" opacity=".85"/><circle cx="0" cy="1" r="1.3" fill="#fff" opacity=".95"/></g></g></g>
       </g>
       <g class="eyes-closed" fill="none" stroke="#2b1b17" stroke-width="5" stroke-linecap="round">
         <path d="M66 94 Q76 82 86 94"/>
         <path d="M114 94 Q124 82 134 94"/>
       </g>
       <!-- Zakrzywiony słodki dzióbek -->
-      <path d="M92 94 C 92 84, 108 84, 108 94 C 108 116, 100 120, 100 120 C 100 120, 92 116, 92 94 Z" fill="#ff5964"/>
-      <path class="mouth m-smile" d="M96 112 q4 5 8 0" stroke="#b91c1c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-      <path class="mouth m-open" d="M96 108 q4 14 8 0 z" fill="#b91c1c"/>
-      <path class="mouth m-sad" d="M96 116 q4 -6 8 0" stroke="#b91c1c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M92 94 C 92 84, 108 84, 108 94 C 108 116, 100 120, 100 120 C 100 120, 92 116, 92 94 Z" fill="url(#parrot-beak)"/>
+      <ellipse cx="97" cy="92" rx="3" ry="2" fill="#fff" opacity=".45"/>
+      <path class="mouth m-smile" d="M96 112 q4 5 8 0" stroke="#9f1239" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path class="mouth m-open" d="M96 108 q4 14 8 0 z" fill="#9f1239"/>
+      <path class="mouth m-sad" d="M96 116 q4 -6 8 0" stroke="#9f1239" stroke-width="2.5" fill="none" stroke-linecap="round"/>
       <path class="tear" d="M58 108 q-5 9 0 12 q5 -3 0 -12z" fill="#7fd6ff"/>
     </g>
   </g>
@@ -6673,6 +6923,7 @@ function createParrot({ size = 'md', pokeLines = PARROT_POKE } = {}) {
   const el = h('div', { class: `parrot-wrap parrot-${size}` }, figure, bubble);
 
   let typeId = 0, revertT, dead = false;
+  let rafId = 0, lastX = 0, lastY = 0;
 
   function setMood(m, revertMs = 0) {
     svg.dataset.mood = m;
@@ -6710,15 +6961,25 @@ function createParrot({ size = 'md', pokeLines = PARROT_POKE } = {}) {
     say(rand(pokeLines), 'cheer', { revert: 2000 });
   });
 
-  function onMove(e) {
-    if (!el.isConnected) return;
+  function updateLook() {
+    rafId = 0;
+    if (dead || !el.isConnected) return;
     const r = svg.getBoundingClientRect();
-    const dx = e.clientX - (r.left + r.width / 2);
-    const dy = e.clientY - (r.top + r.height * .4);
+    const dx = lastX - (r.left + r.width / 2);
+    const dy = lastY - (r.top + r.height * .4);
     const d = Math.hypot(dx, dy) || 1;
     const k = Math.min(1, d / 220);
     svg.style.setProperty('--px', (dx / d * k * 4).toFixed(2));
     svg.style.setProperty('--py', (dy / d * k * 4).toFixed(2));
+  }
+
+  function onMove(e) {
+    if (e.pointerType === 'touch' || dead || !el.isConnected) return;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    if (!rafId) {
+      rafId = typeof requestAnimationFrame === 'function' ? requestAnimationFrame(updateLook) : (updateLook(), 0);
+    }
   }
   addEventListener('pointermove', onMove, { passive: true });
 
@@ -6726,6 +6987,7 @@ function createParrot({ size = 'md', pokeLines = PARROT_POKE } = {}) {
     while (!dead) {
       await sleep(rand([3500, 5000, 6500]));
       if (dead || !el.isConnected) continue;
+      if (typeof document !== 'undefined' && document.hidden) continue;
       const pick = rand(['ear-twitch', 'hop']);
       flash(pick, 800);
     }
@@ -6743,6 +7005,7 @@ function createParrot({ size = 'md', pokeLines = PARROT_POKE } = {}) {
       dead = true;
       typeId++;
       clearTimeout(revertT);
+      if (rafId && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(rafId);
       removeEventListener('pointermove', onMove);
       el.remove();
     }
@@ -6755,7 +7018,30 @@ function createParrot({ size = 'md', pokeLines = PARROT_POKE } = {}) {
 
 const RACCOON_SVG = `
 <svg class="raccoon" viewBox="0 0 200 230" data-mood="happy" aria-hidden="true">
-  <ellipse cx="100" cy="222" rx="54" ry="6" fill="#000" opacity=".25"/>
+  <defs>
+    <radialGradient id="raccoon-shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000" stop-opacity=".3"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="raccoon-fur" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#a5b1c2"/>
+      <stop offset="55%" stop-color="#8d99ae"/>
+      <stop offset="100%" stop-color="#6c757d"/>
+    </linearGradient>
+    <radialGradient id="raccoon-cream" cx="50%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </radialGradient>
+    <linearGradient id="raccoon-hat" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <radialGradient id="raccoon-blush" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff5e86" stop-opacity=".68"/>
+      <stop offset="100%" stop-color="#ff5e86" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="100" cy="222" rx="58" ry="7" fill="url(#raccoon-shadow)"/>
   <g class="all">
     <!-- Pręgowany ogon szopa -->
     <g class="tail">
@@ -6768,23 +7054,23 @@ const RACCOON_SVG = `
     </g>
     <!-- Ciało szopa -->
     <g class="body">
-      <ellipse cx="100" cy="170" rx="54" ry="48" fill="#8d99ae"/>
-      <ellipse cx="100" cy="180" rx="30" ry="34" fill="#edf2f4"/>
+      <ellipse cx="100" cy="170" rx="54" ry="48" fill="url(#raccoon-fur)"/>
+      <ellipse cx="100" cy="180" rx="30" ry="34" fill="url(#raccoon-cream)"/>
     </g>
     <!-- Łapki w ciemnych rękawiczkach -->
-    <path class="arm arm-l" d="M62 152 q-14 22 -6 44" stroke="#8d99ae" stroke-width="17" stroke-linecap="round" fill="none"/>
-    <path class="arm arm-r" d="M138 152 q14 22 6 44" stroke="#8d99ae" stroke-width="17" stroke-linecap="round" fill="none"/>
+    <path class="arm arm-l" d="M62 152 q-14 22 -6 44" stroke="url(#raccoon-fur)" stroke-width="17" stroke-linecap="round" fill="none"/>
+    <path class="arm arm-r" d="M138 152 q14 22 6 44" stroke="url(#raccoon-fur)" stroke-width="17" stroke-linecap="round" fill="none"/>
     <ellipse cx="78" cy="214" rx="17" ry="9" fill="#2b2d42"/>
     <ellipse cx="122" cy="214" rx="17" ry="9" fill="#2b2d42"/>
     <!-- Czerwona muszka magika -->
     <g class="bowtie">
-      <path d="M92 138 L84 130 L84 146 Z" fill="#e63946"/>
-      <path d="M108 138 L116 130 L116 146 Z" fill="#e63946"/>
-      <circle cx="100" cy="138" r="4.5" fill="#d90429"/>
+      <path d="M92 138 L82 129 L82 147 Z" fill="#f43f5e"/>
+      <path d="M108 138 L118 129 L118 147 Z" fill="#f43f5e"/>
+      <circle cx="100" cy="138" r="4.8" fill="#be123c"/>
+      <circle cx="99" cy="136.5" r="1.4" fill="#fff" opacity=".6"/>
     </g>
     <!-- Głowa szopa -->
     <g class="head">
-      <!-- Zaokrąglone uszka z białym obrzeżem -->
       <g class="ear ear-l">
         <circle cx="50" cy="56" r="20" fill="#2b2d42"/>
         <circle cx="50" cy="56" r="14" fill="#edf2f4"/>
@@ -6793,22 +7079,29 @@ const RACCOON_SVG = `
         <circle cx="150" cy="56" r="20" fill="#2b2d42"/>
         <circle cx="150" cy="56" r="14" fill="#edf2f4"/>
       </g>
-      <ellipse cx="100" cy="92" rx="62" ry="50" fill="#8d99ae"/>
+      <ellipse cx="100" cy="92" rx="62" ry="50" fill="url(#raccoon-fur)"/>
+      <!-- Cylinder magika z gwiazdką -->
+      <g class="raccoon-hat" transform="translate(100 40) rotate(8)">
+        <path d="M-16 2 L-13 -22 L13 -22 L16 2 Z" fill="url(#raccoon-hat)" stroke="#475569" stroke-width="1"/>
+        <rect x="-14" y="-5" width="28" height="5" fill="#e11d48"/>
+        <ellipse cx="0" cy="2" rx="25" ry="5" fill="#0f172a" stroke="#475569" stroke-width="1"/>
+        <path d="M0 -17 l1.6 3.4 3.7.5 -2.7 2.6 .6 3.7 -3.2-1.7 -3.2 1.7 .6-3.7 -2.7-2.6 3.7-.5z" fill="#fbbf24"/>
+      </g>
       <!-- Puszyste policzki -->
-      <path d="M44 92 l-12 10 l12 4 l-8 10 l16 -2" fill="#8d99ae"/>
-      <path d="M156 92 l12 10 l-12 4 l8 10 l-16 -2" fill="#8d99ae"/>
+      <path d="M44 92 l-12 10 l12 4 l-8 10 l16 -2" fill="url(#raccoon-fur)"/>
+      <path d="M156 92 l12 10 l-12 4 l8 10 l-16 -2" fill="url(#raccoon-fur)"/>
       <!-- Czarna maska rabusia / magika wokół oczu -->
       <path d="M52 92 C 52 74, 94 76, 100 88 C 106 76, 148 74, 148 92 C 148 108, 106 104, 100 102 C 94 104, 52 108, 52 92 Z" fill="#2b2d42"/>
-      <path d="M98 42 v18" stroke="#edf2f4" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M98 44 v18" stroke="#edf2f4" stroke-width="4.5" stroke-linecap="round"/>
       <!-- Biały pyszczek -->
-      <ellipse cx="100" cy="112" rx="26" ry="18" fill="#edf2f4"/>
+      <ellipse cx="100" cy="112" rx="26" ry="18" fill="url(#raccoon-cream)"/>
       <!-- Rumieńce -->
-      <circle cx="60" cy="108" r="8" fill="#ff708f" opacity=".6"/>
-      <circle cx="140" cy="108" r="8" fill="#ff708f" opacity=".6"/>
+      <circle cx="60" cy="108" r="10" fill="url(#raccoon-blush)"/>
+      <circle cx="140" cy="108" r="10" fill="url(#raccoon-blush)"/>
       <!-- Oczy w bezpiecznych slotach -->
       <g class="eyes">
-        <g class="eye-slot" transform="translate(76 90)"><g class="eye"><ellipse rx="11" ry="14" fill="#1e2022"/><g class="pupil"><circle cx="3" cy="-5" r="4.6" fill="#fff"/><circle cx="-3" cy="4" r="2.2" fill="#fff" opacity=".85"/><circle cx="0" cy="1" r="1.3" fill="#fff" opacity=".9"/></g></g></g>
-        <g class="eye-slot" transform="translate(124 90)"><g class="eye"><ellipse rx="11" ry="14" fill="#1e2022"/><g class="pupil"><circle cx="3" cy="-5" r="4.6" fill="#fff"/><circle cx="-3" cy="4" r="2.2" fill="#fff" opacity=".85"/><circle cx="0" cy="1" r="1.3" fill="#fff" opacity=".9"/></g></g></g>
+        <g class="eye-slot" transform="translate(76 90)"><g class="eye"><ellipse rx="11.5" ry="14.5" fill="#1e2022"/><ellipse rx="9.5" ry="12" fill="none" stroke="#818cf8" stroke-width="1.3" opacity=".6"/><g class="pupil"><circle cx="3" cy="-5" r="4.8" fill="#fff"/><circle cx="-3" cy="4" r="2.2" fill="#fff" opacity=".85"/><circle cx="0" cy="1" r="1.3" fill="#fff" opacity=".95"/></g></g></g>
+        <g class="eye-slot" transform="translate(124 90)"><g class="eye"><ellipse rx="11.5" ry="14.5" fill="#1e2022"/><ellipse rx="9.5" ry="12" fill="none" stroke="#818cf8" stroke-width="1.3" opacity=".6"/><g class="pupil"><circle cx="3" cy="-5" r="4.8" fill="#fff"/><circle cx="-3" cy="4" r="2.2" fill="#fff" opacity=".85"/><circle cx="0" cy="1" r="1.3" fill="#fff" opacity=".95"/></g></g></g>
       </g>
       <g class="eyes-closed" fill="none" stroke="#edf2f4" stroke-width="5" stroke-linecap="round">
         <path d="M66 94 Q76 82 86 94"/>
@@ -6816,6 +7109,7 @@ const RACCOON_SVG = `
       </g>
       <!-- Nosek i uśmieszek -->
       <path d="M94 104 h12 l-6 7 z" fill="#1e2022"/>
+      <circle cx="97" cy="105.5" r="1.1" fill="#fff" opacity=".65"/>
       <path class="mouth m-smile" d="M100 112 q-8 8 -16 2 M100 112 q8 8 16 2" stroke="#2b2d42" stroke-width="3" fill="none" stroke-linecap="round"/>
       <path class="mouth m-open" d="M88 114 q12 20 24 0 z" fill="#1e2022"/>
       <path class="mouth m-sad" d="M88 122 q12 -12 24 0" stroke="#2b2d42" stroke-width="3" fill="none" stroke-linecap="round"/>
@@ -6847,6 +7141,7 @@ function createRaccoon({ size = 'md', pokeLines = RACCOON_POKE } = {}) {
   const el = h('div', { class: `raccoon-wrap raccoon-${size}` }, figure, bubble);
 
   let typeId = 0, revertT, dead = false;
+  let rafId = 0, lastX = 0, lastY = 0;
 
   function setMood(m, revertMs = 0) {
     svg.dataset.mood = m;
@@ -6884,15 +7179,25 @@ function createRaccoon({ size = 'md', pokeLines = RACCOON_POKE } = {}) {
     say(rand(pokeLines), 'cheer', { revert: 2000 });
   });
 
-  function onMove(e) {
-    if (!el.isConnected) return;
+  function updateLook() {
+    rafId = 0;
+    if (dead || !el.isConnected) return;
     const r = svg.getBoundingClientRect();
-    const dx = e.clientX - (r.left + r.width / 2);
-    const dy = e.clientY - (r.top + r.height * .4);
+    const dx = lastX - (r.left + r.width / 2);
+    const dy = lastY - (r.top + r.height * .4);
     const d = Math.hypot(dx, dy) || 1;
     const k = Math.min(1, d / 220);
     svg.style.setProperty('--px', (dx / d * k * 4).toFixed(2));
     svg.style.setProperty('--py', (dy / d * k * 4).toFixed(2));
+  }
+
+  function onMove(e) {
+    if (e.pointerType === 'touch' || dead || !el.isConnected) return;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    if (!rafId) {
+      rafId = typeof requestAnimationFrame === 'function' ? requestAnimationFrame(updateLook) : (updateLook(), 0);
+    }
   }
   addEventListener('pointermove', onMove, { passive: true });
 
@@ -6900,6 +7205,7 @@ function createRaccoon({ size = 'md', pokeLines = RACCOON_POKE } = {}) {
     while (!dead) {
       await sleep(rand([3500, 5000, 6500]));
       if (dead || !el.isConnected) continue;
+      if (typeof document !== 'undefined' && document.hidden) continue;
       const pick = rand(['ear-twitch', 'tail-fast', 'hop']);
       flash(pick, 800);
     }
@@ -6917,6 +7223,7 @@ function createRaccoon({ size = 'md', pokeLines = RACCOON_POKE } = {}) {
       dead = true;
       typeId++;
       clearTimeout(revertT);
+      if (rafId && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(rafId);
       removeEventListener('pointermove', onMove);
       el.remove();
     }
@@ -6929,63 +7236,91 @@ function createRaccoon({ size = 'md', pokeLines = RACCOON_POKE } = {}) {
 
 const SQUIRREL_SVG = `
 <svg class="squirrel" viewBox="0 0 200 230" data-mood="happy" aria-hidden="true">
-  <ellipse cx="100" cy="222" rx="58" ry="6" fill="#000" opacity=".25"/>
+  <defs>
+    <radialGradient id="squirrel-shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000" stop-opacity=".3"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="squirrel-fur" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f39c12"/>
+      <stop offset="45%" stop-color="#d35400"/>
+      <stop offset="100%" stop-color="#a04000"/>
+    </linearGradient>
+    <linearGradient id="squirrel-tail" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ba4a00"/>
+      <stop offset="60%" stop-color="#e67e22"/>
+      <stop offset="100%" stop-color="#f5b041"/>
+    </linearGradient>
+    <radialGradient id="squirrel-cream" cx="50%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#fffaf3"/>
+      <stop offset="100%" stop-color="#fae5d3"/>
+    </radialGradient>
+    <radialGradient id="squirrel-acorn" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="60%" stop-color="#d4ac0d"/>
+      <stop offset="100%" stop-color="#9a7d0a"/>
+    </radialGradient>
+    <radialGradient id="squirrel-blush" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff5e86" stop-opacity=".7"/>
+      <stop offset="100%" stop-color="#ff5e86" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="100" cy="222" rx="60" ry="7" fill="url(#squirrel-shadow)"/>
   <g class="all">
     <!-- Ogromny puszysty ogon wiewiórki z tyłu -->
     <g class="tail">
-      <path d="M130 195 C 220 210, 230 100, 185 55 C 160 25, 125 35, 120 55 C 115 75, 145 95, 160 120 C 175 145, 165 185, 130 195 Z" fill="#d35400"/>
-      <path d="M140 180 C 205 195, 210 110, 175 70 C 158 48, 136 52, 132 65 C 128 80, 150 100, 160 125 C 170 148, 160 172, 140 180 Z" fill="#e67e22"/>
-      <path d="M148 165 C 190 175, 195 120, 170 85 C 155 70, 145 80, 150 95 C 155 115, 150 145, 148 165 Z" fill="#fdf2e9" opacity=".4"/>
+      <path d="M130 195 C 220 210, 230 100, 185 55 C 160 25, 125 35, 120 55 C 115 75, 145 95, 160 120 C 175 145, 165 185, 130 195 Z" fill="url(#squirrel-tail)"/>
+      <path d="M140 180 C 205 195, 210 110, 175 70 C 158 48, 136 52, 132 65 C 128 80, 150 100, 160 125 C 170 148, 160 172, 140 180 Z" fill="#f39c12" opacity=".7"/>
+      <path d="M148 165 C 190 175, 195 120, 170 85 C 155 70, 145 80, 150 95 C 155 115, 150 145, 148 165 Z" fill="#fdf2e9" opacity=".45"/>
     </g>
     <!-- Ciało wiewiórki -->
     <g class="body">
-      <ellipse cx="100" cy="168" rx="50" ry="46" fill="#d35400"/>
-      <ellipse cx="100" cy="174" rx="28" ry="32" fill="#fdf2e9"/>
+      <ellipse cx="100" cy="168" rx="50" ry="46" fill="url(#squirrel-fur)"/>
+      <ellipse cx="100" cy="174" rx="28" ry="32" fill="url(#squirrel-cream)"/>
     </g>
-    <!-- Trzymany żołądź -->
+    <!-- Trzymany żołądź z blaskiem -->
     <g class="acorn" transform="translate(85, 158)">
-      <ellipse cx="15" cy="16" rx="14" ry="17" fill="#d4ac0d"/>
+      <ellipse cx="15" cy="16" rx="14" ry="17" fill="url(#squirrel-acorn)"/>
+      <circle cx="10" cy="14" r="3" fill="#fff" opacity=".45"/>
       <path d="M1 9 Q 15 -2 29 9 L 27 12 Q 15 3 3 12 Z" fill="#6e2c00"/>
+      <path d="M6 7 L10 3 M14 6 L18 2 M22 7 L25 4" stroke="#a04000" stroke-width="1.3" opacity=".6"/>
       <rect x="13" y="-5" width="4" height="6" rx="2" fill="#4a235a"/>
     </g>
     <!-- Łapki trzymające orzeszek -->
-    <path class="arm arm-l" d="M66 156 q12 8 20 12" stroke="#d35400" stroke-width="14" stroke-linecap="round" fill="none"/>
-    <path class="arm arm-r" d="M134 156 q-12 8 -20 12" stroke="#d35400" stroke-width="14" stroke-linecap="round" fill="none"/>
+    <path class="arm arm-l" d="M66 156 q12 8 20 12" stroke="url(#squirrel-fur)" stroke-width="14" stroke-linecap="round" fill="none"/>
+    <path class="arm arm-r" d="M134 156 q-12 8 -20 12" stroke="url(#squirrel-fur)" stroke-width="14" stroke-linecap="round" fill="none"/>
     <ellipse cx="74" cy="214" rx="18" ry="9" fill="#ba4a00"/>
     <ellipse cx="126" cy="214" rx="18" ry="9" fill="#ba4a00"/>
     <!-- Głowa wiewiórki -->
     <g class="head">
-      <!-- Pędzelkowate uszka -->
       <g class="ear ear-l">
-        <path d="M46 70 L34 18 L78 46 Z" fill="#d35400"/>
-        <path d="M42 22 L34 18 L32 10 L44 14 Z" fill="#ba4a00"/>
+        <path d="M46 70 L34 18 L78 46 Z" fill="url(#squirrel-fur)"/>
+        <path d="M42 22 L34 18 L32 10 L44 14 Z" fill="#a04000"/>
         <path d="M50 62 L42 28 L70 46 Z" fill="#f5b7b1"/>
       </g>
       <g class="ear ear-r">
-        <path d="M154 70 L166 18 L122 46 Z" fill="#d35400"/>
-        <path d="M158 22 L166 18 L168 10 L156 14 Z" fill="#ba4a00"/>
+        <path d="M154 70 L166 18 L122 46 Z" fill="url(#squirrel-fur)"/>
+        <path d="M158 22 L166 18 L168 10 L156 14 Z" fill="#a04000"/>
         <path d="M150 62 L158 28 L130 46 Z" fill="#f5b7b1"/>
       </g>
-      <!-- Policzki i pyszczek -->
-      <ellipse cx="100" cy="94" rx="58" ry="48" fill="#d35400"/>
+      <ellipse cx="100" cy="94" rx="58" ry="48" fill="url(#squirrel-fur)"/>
+      <ellipse cx="82" cy="56" rx="18" ry="7" fill="#fff" opacity=".2" transform="rotate(-10 82 56)"/>
       <!-- Puszyste jasne policzki -->
-      <circle cx="68" cy="106" r="24" fill="#fdf2e9"/>
-      <circle cx="132" cy="106" r="24" fill="#fdf2e9"/>
-      <ellipse cx="100" cy="112" rx="18" ry="14" fill="#fdf2e9"/>
-      <circle cx="60" cy="108" r="9" fill="#ff708f" opacity=".65"/>
-      <circle cx="140" cy="108" r="9" fill="#ff708f" opacity=".65"/>
+      <circle cx="68" cy="106" r="24" fill="url(#squirrel-cream)"/>
+      <circle cx="132" cy="106" r="24" fill="url(#squirrel-cream)"/>
+      <ellipse cx="100" cy="112" rx="18" ry="14" fill="url(#squirrel-cream)"/>
+      <circle cx="60" cy="108" r="11" fill="url(#squirrel-blush)"/>
+      <circle cx="140" cy="108" r="11" fill="url(#squirrel-blush)"/>
       <!-- Oczy w bezpiecznych slotach -->
       <g class="eyes">
-        <g class="eye-slot" transform="translate(76 90)"><g class="eye"><ellipse rx="11" ry="14" fill="#2b1b17"/><g class="pupil"><circle cx="3" cy="-5" r="4.6" fill="#fff"/><circle cx="-3" cy="4" r="2.2" fill="#fff" opacity=".85"/><circle cx="0" cy="1" r="1.3" fill="#fff" opacity=".9"/></g></g></g>
-        <g class="eye-slot" transform="translate(124 90)"><g class="eye"><ellipse rx="11" ry="14" fill="#2b1b17"/><g class="pupil"><circle cx="3" cy="-5" r="4.6" fill="#fff"/><circle cx="-3" cy="4" r="2.2" fill="#fff" opacity=".85"/><circle cx="0" cy="1" r="1.3" fill="#fff" opacity=".9"/></g></g></g>
+        <g class="eye-slot" transform="translate(76 90)"><g class="eye"><ellipse rx="11.5" ry="14.5" fill="#2b1b17"/><ellipse rx="9.5" ry="12" fill="none" stroke="#f59e0b" stroke-width="1.3" opacity=".55"/><g class="pupil"><circle cx="3" cy="-5" r="4.8" fill="#fff"/><circle cx="-3" cy="4" r="2.2" fill="#fff" opacity=".85"/><circle cx="0" cy="1" r="1.3" fill="#fff" opacity=".95"/></g></g></g>
+        <g class="eye-slot" transform="translate(124 90)"><g class="eye"><ellipse rx="11.5" ry="14.5" fill="#2b1b17"/><ellipse rx="9.5" ry="12" fill="none" stroke="#f59e0b" stroke-width="1.3" opacity=".55"/><g class="pupil"><circle cx="3" cy="-5" r="4.8" fill="#fff"/><circle cx="-3" cy="4" r="2.2" fill="#fff" opacity=".85"/><circle cx="0" cy="1" r="1.3" fill="#fff" opacity=".95"/></g></g></g>
       </g>
       <g class="eyes-closed" fill="none" stroke="#2b1b17" stroke-width="5" stroke-linecap="round">
         <path d="M64 94 Q76 78 88 94"/>
         <path d="M112 94 Q124 78 136 94"/>
       </g>
-      <!-- Nosek i ząbki / uśmiech -->
       <polygon points="95,104 105,104 100,109" fill="#2b1b17"/>
-      <!-- Ząbek wiewiórki -->
       <rect x="97" y="114" width="6" height="5" rx="1" fill="#fff" stroke="#2b1b17" stroke-width="1"/>
       <path class="mouth m-smile" d="M100 110 q-8 7 -14 2 M100 110 q8 7 14 2" stroke="#2b1b17" stroke-width="3" fill="none" stroke-linecap="round"/>
       <path class="mouth m-open" d="M88 113 q12 18 24 0 z" fill="#2b1b17"/>
@@ -7017,7 +7352,8 @@ function createSquirrel({ size = 'md', pokeLines = SQUIRREL_POKE } = {}) {
   const bubble = h('div', { class: 'bubble' }, text, live);
   const el = h('div', { class: `squirrel-wrap squirrel-${size}` }, figure, bubble);
 
-  let typeId = 0, revertT, dead = false;
+  let typeId = 0, revertT, dead = false, wasConnected = false, born = Date.now();
+  let rafId = 0, lastX = 0, lastY = 0;
 
   function setMood(m, revertMs = 0) {
     svg.dataset.mood = m;
@@ -7049,13 +7385,24 @@ function createSquirrel({ size = 'md', pokeLines = SQUIRREL_POKE } = {}) {
     }
   }
 
+  function flash(cls, ms) {
+    svg.classList.add(cls);
+    setTimeout(() => svg.classList.remove(cls), ms);
+  }
+
+  function spin() {
+    figure.classList.remove('spin'); void figure.offsetWidth;
+    figure.classList.add('spin');
+    sfx.meow();
+  }
+
   function hideBubble() {
     typeId++;
     bubble.classList.remove('show');
   }
 
   function poke() {
-    sfx.meow();
+    spin();
     setMood('cheer', 1500);
     const line = pokeLines[rand(0, pokeLines.length - 1)];
     say(line, 'cheer', { revert: 3200 });
@@ -7063,20 +7410,42 @@ function createSquirrel({ size = 'md', pokeLines = SQUIRREL_POKE } = {}) {
   figure.addEventListener('click', poke);
 
   function lookAt(x, y) {
-    if (svg.dataset.mood === 'sleep') return;
-    const r = figure.getBoundingClientRect();
-    const cx = r.left + r.width / 2;
-    const cy = r.top + r.height * 0.4;
-    const dx = Math.max(-1, Math.min(1, (x - cx) / (window.innerWidth / 2 || 1)));
-    const dy = Math.max(-1, Math.min(1, (y - cy) / (window.innerHeight / 2 || 1)));
-    const pupils = figure.querySelectorAll('.pupil');
-    pupils.forEach(p => {
-      p.setAttribute('transform', `translate(${(dx * 4).toFixed(1)} ${(dy * 3).toFixed(1)})`);
-    });
+    if (dead || !el.isConnected || svg.dataset.mood === 'sleep') return;
+    const r = svg.getBoundingClientRect();
+    const dx = x - (r.left + r.width / 2);
+    const dy = y - (r.top + r.height * .4);
+    const d = Math.hypot(dx, dy) || 1;
+    const k = Math.min(1, d / 220);
+    svg.style.setProperty('--px', (dx / d * k * 4).toFixed(2));
+    svg.style.setProperty('--py', (dy / d * k * 4).toFixed(2));
   }
 
-  const onMove = e => lookAt(e.clientX, e.clientY);
+  function updateLook() {
+    rafId = 0;
+    lookAt(lastX, lastY);
+  }
+
+  const onMove = e => {
+    if (e.pointerType === 'touch' || dead || !el.isConnected) return;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    if (!rafId) {
+      rafId = typeof requestAnimationFrame === 'function' ? requestAnimationFrame(updateLook) : (updateLook(), 0);
+    }
+  };
   window.addEventListener('pointermove', onMove, { passive: true });
+
+  (async function idle() {
+    while (!dead) {
+      await sleep(4500 + Math.random() * 4500);
+      if (el.isConnected) wasConnected = true;
+      else if (wasConnected || Date.now() - born > 30000) break;
+      else continue;
+      if (typeof document !== 'undefined' && document.hidden) continue;
+      flash(rand(['ear-twitch', 'tail-fast', 'hop']), 900);
+    }
+    window.removeEventListener('pointermove', onMove);
+  })();
 
   return {
     el,
@@ -7085,10 +7454,15 @@ function createSquirrel({ size = 'md', pokeLines = SQUIRREL_POKE } = {}) {
     say,
     hideBubble,
     poke,
+    spin,
+    wave(ms = 1800) { flash('wave', ms); },
+    hop() { flash('hop', 700); },
     lookAt,
     destroy() {
       dead = true;
+      typeId++;
       clearTimeout(revertT);
+      if (rafId && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(rafId);
       window.removeEventListener('pointermove', onMove);
     }
   };
@@ -7111,7 +7485,35 @@ function createSquirrelAvatar(mood = 'happy', size = 56) {
 
 const TURTLE_SVG = `
 <svg class="turtle" viewBox="0 0 200 230" data-mood="happy" aria-hidden="true">
-  <ellipse cx="100" cy="222" rx="58" ry="6" fill="#000" opacity=".25"/>
+  <defs>
+    <radialGradient id="turtle-shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000" stop-opacity=".3"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="turtle-skin" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4ade80"/>
+      <stop offset="55%" stop-color="#2ecc71"/>
+      <stop offset="100%" stop-color="#1e8449"/>
+    </linearGradient>
+    <linearGradient id="turtle-shell" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#27ae60"/>
+      <stop offset="100%" stop-color="#145a32"/>
+    </linearGradient>
+    <radialGradient id="turtle-dial" cx="45%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#fffbeb"/>
+      <stop offset="100%" stop-color="#f9e79f"/>
+    </radialGradient>
+    <linearGradient id="turtle-brass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="60%" stop-color="#d4ac0d"/>
+      <stop offset="100%" stop-color="#9a7d0a"/>
+    </linearGradient>
+    <radialGradient id="turtle-blush" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff5e86" stop-opacity=".7"/>
+      <stop offset="100%" stop-color="#ff5e86" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="100" cy="222" rx="60" ry="7" fill="url(#turtle-shadow)"/>
   <g class="all">
     <!-- Płetwy / łapki tylne -->
     <ellipse cx="50" cy="195" rx="20" ry="12" fill="#229954" transform="rotate(-20 50 195)"/>
@@ -7121,55 +7523,49 @@ const TURTLE_SVG = `
 
     <!-- Skorupa żółwia z motywem zegara -->
     <g class="shell">
-      <!-- Główny pancerz -->
-      <ellipse cx="100" cy="165" rx="64" ry="52" fill="#196f3d"/>
-      <ellipse cx="100" cy="165" rx="56" ry="44" fill="#27ae60"/>
-      <!-- Tarcza zegarowa na skorupie -->
-      <circle cx="100" cy="165" r="34" fill="#fcf3cf" stroke="#b7950b" stroke-width="3"/>
-      <!-- Oznaczenia godzin 12, 3, 6, 9 -->
+      <ellipse cx="100" cy="165" rx="64" ry="52" fill="#145a32"/>
+      <ellipse cx="100" cy="165" rx="57" ry="45" fill="url(#turtle-shell)"/>
+      <circle cx="100" cy="165" r="34" fill="url(#turtle-dial)" stroke="url(#turtle-brass)" stroke-width="3.5"/>
       <rect x="99" y="135" width="2" height="6" fill="#7d6608"/>
       <rect x="99" y="189" width="2" height="6" fill="#7d6608"/>
       <rect x="70" y="164" width="6" height="2" fill="#7d6608"/>
       <rect x="124" y="164" width="6" height="2" fill="#7d6608"/>
-      <!-- Wskazówki zegara -->
-      <line x1="100" y1="165" x2="100" y2="145" stroke="#7d6608" stroke-width="3" stroke-linecap="round"/>
-      <line x1="100" y1="165" x2="116" y2="165" stroke="#9a7d0a" stroke-width="2.5" stroke-linecap="round"/>
-      <circle cx="100" cy="165" r="3.5" fill="#d4ac0d"/>
-      <!-- Płytki skorupy dookoła tarczy -->
-      <path d="M50 150 Q70 142 80 152" stroke="#196f3d" stroke-width="2.5" fill="none"/>
-      <path d="M150 150 Q130 142 120 152" stroke="#196f3d" stroke-width="2.5" fill="none"/>
-      <path d="M52 180 Q70 186 82 178" stroke="#196f3d" stroke-width="2.5" fill="none"/>
-      <path d="M148 180 Q130 186 118 178" stroke="#196f3d" stroke-width="2.5" fill="none"/>
+      <line class="clock-hand-hour" x1="100" y1="165" x2="100" y2="147" stroke="#7d6608" stroke-width="3" stroke-linecap="round"/>
+      <line class="clock-hand-min" x1="100" y1="165" x2="117" y2="165" stroke="#b45309" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="100" cy="165" r="3.8" fill="#d4ac0d"/>
+      <path d="M50 150 Q70 142 80 152" stroke="#145a32" stroke-width="2.5" fill="none"/>
+      <path d="M150 150 Q130 142 120 152" stroke="#145a32" stroke-width="2.5" fill="none"/>
+      <path d="M52 180 Q70 186 82 178" stroke="#145a32" stroke-width="2.5" fill="none"/>
+      <path d="M148 180 Q130 186 118 178" stroke="#145a32" stroke-width="2.5" fill="none"/>
     </g>
 
     <!-- Płetwy / łapki przednie machające -->
-    <path class="arm arm-l" d="M46 142 q-22 18 -10 38" stroke="#2ecc71" stroke-width="16" stroke-linecap="round" fill="none"/>
-    <path class="arm arm-r" d="M154 142 q22 18 10 38" stroke="#2ecc71" stroke-width="16" stroke-linecap="round" fill="none"/>
+    <path class="arm arm-l" d="M46 142 q-22 18 -10 38" stroke="url(#turtle-skin)" stroke-width="16" stroke-linecap="round" fill="none"/>
+    <path class="arm arm-r" d="M154 142 q22 18 10 38" stroke="url(#turtle-skin)" stroke-width="16" stroke-linecap="round" fill="none"/>
     <ellipse cx="78" cy="216" rx="15" ry="8" fill="#1e8449"/>
     <ellipse cx="122" cy="216" rx="15" ry="8" fill="#1e8449"/>
 
     <!-- Głowa żółwika -->
     <g class="head">
-      <ellipse cx="100" cy="92" rx="54" ry="46" fill="#2ecc71"/>
+      <ellipse cx="100" cy="92" rx="54" ry="46" fill="url(#turtle-skin)"/>
+      <ellipse cx="82" cy="58" rx="16" ry="6" fill="#fff" opacity=".2" transform="rotate(-10 82 58)"/>
       <ellipse cx="100" cy="106" rx="36" ry="24" fill="#a9dfbf" opacity=".6"/>
-      <!-- Różowe policzki -->
-      <circle cx="66" cy="104" r="9" fill="#ff708f" opacity=".6"/>
-      <circle cx="134" cy="104" r="9" fill="#ff708f" opacity=".6"/>
-      <!-- Mały kapelusik lub czapeczka studencka z cyferblatem -->
-      <ellipse cx="100" cy="50" rx="18" ry="4" fill="#d4ac0d"/>
-      <path d="M92 49 L94 38 L106 38 L108 49 Z" fill="#b7950b"/>
-      <circle cx="100" cy="38" r="3" fill="#f9e79f"/>
+      <circle cx="66" cy="104" r="11" fill="url(#turtle-blush)"/>
+      <circle cx="134" cy="104" r="11" fill="url(#turtle-blush)"/>
+      <!-- Złota czapeczka zegarmistrza -->
+      <ellipse cx="100" cy="50" rx="19" ry="4.5" fill="url(#turtle-brass)"/>
+      <path d="M92 49 L94 37 L106 37 L108 49 Z" fill="#b7950b"/>
+      <circle cx="100" cy="36" r="3.4" fill="#fef08a"/>
 
       <!-- Oczy w bezpiecznych slotach -->
       <g class="eyes">
-        <g class="eye-slot" transform="translate(76 90)"><g class="eye"><ellipse rx="11" ry="14" fill="#145a32"/><g class="pupil"><circle cx="3" cy="-5" r="4.6" fill="#fff"/><circle cx="-3" cy="4" r="2.2" fill="#fff" opacity=".85"/><circle cx="0" cy="1" r="1.3" fill="#fff" opacity=".9"/></g></g></g>
-        <g class="eye-slot" transform="translate(124 90)"><g class="eye"><ellipse rx="11" ry="14" fill="#145a32"/><g class="pupil"><circle cx="3" cy="-5" r="4.6" fill="#fff"/><circle cx="-3" cy="4" r="2.2" fill="#fff" opacity=".85"/><circle cx="0" cy="1" r="1.3" fill="#fff" opacity=".9"/></g></g></g>
+        <g class="eye-slot" transform="translate(76 90)"><g class="eye"><ellipse rx="11.5" ry="14.5" fill="#145a32"/><ellipse rx="9.5" ry="12" fill="none" stroke="#3ef0c0" stroke-width="1.3" opacity=".55"/><g class="pupil"><circle cx="3" cy="-5" r="4.8" fill="#fff"/><circle cx="-3" cy="4" r="2.2" fill="#fff" opacity=".85"/><circle cx="0" cy="1" r="1.3" fill="#fff" opacity=".95"/></g></g></g>
+        <g class="eye-slot" transform="translate(124 90)"><g class="eye"><ellipse rx="11.5" ry="14.5" fill="#145a32"/><ellipse rx="9.5" ry="12" fill="none" stroke="#3ef0c0" stroke-width="1.3" opacity=".55"/><g class="pupil"><circle cx="3" cy="-5" r="4.8" fill="#fff"/><circle cx="-3" cy="4" r="2.2" fill="#fff" opacity=".85"/><circle cx="0" cy="1" r="1.3" fill="#fff" opacity=".95"/></g></g></g>
       </g>
       <g class="eyes-closed" fill="none" stroke="#145a32" stroke-width="5" stroke-linecap="round">
         <path d="M64 94 Q76 78 88 94"/>
         <path d="M112 94 Q124 78 136 94"/>
       </g>
-      <!-- Nozdrza i uśmiech -->
       <circle cx="96" cy="105" r="1.5" fill="#145a32"/>
       <circle cx="104" cy="105" r="1.5" fill="#145a32"/>
       <path class="mouth m-smile" d="M100 110 q-9 8 -16 2 M100 110 q9 8 16 2" stroke="#145a32" stroke-width="3" fill="none" stroke-linecap="round"/>
@@ -7202,7 +7598,8 @@ function createTurtle({ size = 'md', pokeLines = TURTLE_POKE } = {}) {
   const bubble = h('div', { class: 'bubble' }, text, live);
   const el = h('div', { class: `turtle-wrap turtle-${size}` }, figure, bubble);
 
-  let typeId = 0, revertT, dead = false;
+  let typeId = 0, revertT, dead = false, wasConnected = false, born = Date.now();
+  let rafId = 0, lastX = 0, lastY = 0;
 
   function setMood(m, revertMs = 0) {
     svg.dataset.mood = m;
@@ -7234,13 +7631,24 @@ function createTurtle({ size = 'md', pokeLines = TURTLE_POKE } = {}) {
     }
   }
 
+  function flash(cls, ms) {
+    svg.classList.add(cls);
+    setTimeout(() => svg.classList.remove(cls), ms);
+  }
+
+  function spin() {
+    figure.classList.remove('spin'); void figure.offsetWidth;
+    figure.classList.add('spin');
+    sfx.tick?.();
+  }
+
   function hideBubble() {
     typeId++;
     bubble.classList.remove('show');
   }
 
   function poke() {
-    sfx.meow();
+    spin();
     setMood('cheer', 1500);
     const line = pokeLines[rand(0, pokeLines.length - 1)];
     say(line, 'cheer', { revert: 3200 });
@@ -7248,20 +7656,42 @@ function createTurtle({ size = 'md', pokeLines = TURTLE_POKE } = {}) {
   figure.addEventListener('click', poke);
 
   function lookAt(x, y) {
-    if (svg.dataset.mood === 'sleep') return;
-    const r = figure.getBoundingClientRect();
-    const cx = r.left + r.width / 2;
-    const cy = r.top + r.height * 0.4;
-    const dx = Math.max(-1, Math.min(1, (x - cx) / (window.innerWidth / 2 || 1)));
-    const dy = Math.max(-1, Math.min(1, (y - cy) / (window.innerHeight / 2 || 1)));
-    const pupils = figure.querySelectorAll('.pupil');
-    pupils.forEach(p => {
-      p.setAttribute('transform', `translate(${(dx * 4).toFixed(1)} ${(dy * 3).toFixed(1)})`);
-    });
+    if (dead || !el.isConnected || svg.dataset.mood === 'sleep') return;
+    const r = svg.getBoundingClientRect();
+    const dx = x - (r.left + r.width / 2);
+    const dy = y - (r.top + r.height * .4);
+    const d = Math.hypot(dx, dy) || 1;
+    const k = Math.min(1, d / 220);
+    svg.style.setProperty('--px', (dx / d * k * 4).toFixed(2));
+    svg.style.setProperty('--py', (dy / d * k * 4).toFixed(2));
   }
 
-  const onMove = e => lookAt(e.clientX, e.clientY);
+  function updateLook() {
+    rafId = 0;
+    lookAt(lastX, lastY);
+  }
+
+  const onMove = e => {
+    if (e.pointerType === 'touch' || dead || !el.isConnected) return;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    if (!rafId) {
+      rafId = typeof requestAnimationFrame === 'function' ? requestAnimationFrame(updateLook) : (updateLook(), 0);
+    }
+  };
   window.addEventListener('pointermove', onMove, { passive: true });
+
+  (async function idle() {
+    while (!dead) {
+      await sleep(4500 + Math.random() * 4500);
+      if (el.isConnected) wasConnected = true;
+      else if (wasConnected || Date.now() - born > 30000) break;
+      else continue;
+      if (typeof document !== 'undefined' && document.hidden) continue;
+      flash(rand(['hop', 'wave']), 900);
+    }
+    window.removeEventListener('pointermove', onMove);
+  })();
 
   return {
     el,
@@ -7270,10 +7700,15 @@ function createTurtle({ size = 'md', pokeLines = TURTLE_POKE } = {}) {
     say,
     hideBubble,
     poke,
+    spin,
+    wave(ms = 1800) { flash('wave', ms); },
+    hop() { flash('hop', 700); },
     lookAt,
     destroy() {
       dead = true;
+      typeId++;
       clearTimeout(revertT);
+      if (rafId && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(rafId);
       window.removeEventListener('pointermove', onMove);
     }
   };
@@ -7297,28 +7732,35 @@ function createTurtleAvatar(mood = 'happy', size = 56) {
 const DOG_SVG = `
 <svg class="dog" viewBox="0 0 200 230" data-mood="happy" aria-hidden="true">
   <defs>
+    <radialGradient id="dog-shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000" stop-opacity=".3"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
     <radialGradient id="dog-patch-g" cx="40%" cy="40%" r="65%">
       <stop offset="0%" stop-color="#b45309"/>
       <stop offset="100%" stop-color="#78350f"/>
     </radialGradient>
     <linearGradient id="dog-coat-g" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#fbb040"/>
-      <stop offset="60%" stop-color="#f59e0b"/>
+      <stop offset="0%" stop-color="#ffc15e"/>
+      <stop offset="55%" stop-color="#f59e0b"/>
       <stop offset="100%" stop-color="#d97706"/>
     </linearGradient>
     <linearGradient id="dog-ear-g" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#92400e"/>
-      <stop offset="100%" stop-color="#78350f"/>
+      <stop offset="100%" stop-color="#6b2c0a"/>
     </linearGradient>
     <linearGradient id="dog-medal-g" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#fef08a"/>
       <stop offset="50%" stop-color="#fbbf24"/>
       <stop offset="100%" stop-color="#d97706"/>
     </linearGradient>
+    <radialGradient id="dog-blush" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff4d6d" stop-opacity=".55"/>
+      <stop offset="100%" stop-color="#ff4d6d" stop-opacity="0"/>
+    </radialGradient>
   </defs>
 
-  <!-- Miękki cień pod pieskiem -->
-  <ellipse cx="100" cy="222" rx="58" ry="6" fill="#000" opacity=".22"/>
+  <ellipse cx="100" cy="222" rx="60" ry="7" fill="url(#dog-shadow)"/>
 
   <g class="all">
     <!-- Wesoły, merdający ogonek z puszystym jasnym pędzelkiem -->
@@ -7330,9 +7772,7 @@ const DOG_SVG = `
     <!-- Ciało pieska -->
     <g class="body">
       <ellipse cx="100" cy="170" rx="52" ry="48" fill="url(#dog-coat-g)"/>
-      <!-- Puszysty jasny brzuszek -->
       <ellipse cx="100" cy="178" rx="30" ry="34" fill="#fff8ee"/>
-      <!-- Urocza plamka/łatka na boku -->
       <ellipse cx="132" cy="160" rx="14" ry="18" fill="url(#dog-patch-g)" opacity=".85"/>
     </g>
 
@@ -7340,7 +7780,7 @@ const DOG_SVG = `
     <path class="arm arm-l" d="M62 152 Q48 174 58 196" stroke="url(#dog-coat-g)" stroke-width="17" stroke-linecap="round" fill="none"/>
     <path class="arm arm-r" d="M138 152 Q152 174 142 196" stroke="url(#dog-coat-g)" stroke-width="17" stroke-linecap="round" fill="none"/>
 
-    <!-- Tylne łapki z uroczymi poduszeczkami (paw pads) -->
+    <!-- Tylne łapki z uroczymi poduszeczkami -->
     <ellipse cx="76" cy="214" rx="17" ry="10" fill="#b45309"/>
     <ellipse cx="124" cy="214" rx="17" ry="10" fill="#b45309"/>
     <ellipse cx="76" cy="213" rx="8" ry="5.5" fill="#fef3c7"/>
@@ -7355,7 +7795,6 @@ const DOG_SVG = `
     <!-- Czerwona elegancka obróżka z medalionem Tropiciela -->
     <path d="M66 135 Q 100 150 134 135" stroke="#ef4444" stroke-width="10" fill="none" stroke-linecap="round"/>
     <path d="M68 135 Q 100 150 132 135" stroke="#dc2626" stroke-width="4" fill="none" stroke-linecap="round"/>
-    <!-- Złoty medalion tropiciela z odciskiem łapki -->
     <g transform="translate(100 146)">
       <circle cx="0" cy="0" r="9" fill="url(#dog-medal-g)" stroke="#b45309" stroke-width="1.8"/>
       <ellipse cx="0" cy="1.2" rx="3.5" ry="2.6" fill="#78350f"/>
@@ -7367,7 +7806,6 @@ const DOG_SVG = `
 
     <!-- Głowa pieska -->
     <g class="head">
-      <!-- Oklapnięte, puszyste uszka z naturalnym zaokrągleniem -->
       <g class="ear ear-l">
         <path d="M52 56 C 18 62, 14 122, 44 126 C 60 128, 66 94, 62 60 Z" fill="url(#dog-ear-g)"/>
         <path d="M46 68 C 26 78, 24 114, 44 118 C 50 119, 54 100, 52 76 Z" fill="#f87171" opacity=".4"/>
@@ -7377,21 +7815,15 @@ const DOG_SVG = `
         <path d="M154 68 C 174 78, 176 114, 156 118 C 150 119, 146 100, 148 76 Z" fill="#f87171" opacity=".4"/>
       </g>
 
-      <!-- Kształt główki z puchatymi policzkami -->
       <ellipse cx="100" cy="92" rx="59" ry="49" fill="url(#dog-coat-g)"/>
-
-      <!-- Kosmyk / czuprynka na czubku główki -->
+      <ellipse cx="82" cy="56" rx="18" ry="7" fill="#fff" opacity=".2" transform="rotate(-10 82 56)"/>
       <path d="M96 44 C 94 36, 102 33, 104 38 C 107 33, 114 36, 110 44 Z" fill="url(#dog-coat-g)"/>
-
-      <!-- Ciemniejsza łatka wokół lewego oka -->
       <path d="M53 82 C 50 58, 93 54, 93 83 C 93 106, 55 106, 53 82 Z" fill="url(#dog-patch-g)"/>
 
-      <!-- Kremowy pyszczek (podwójna miękka poduszka) -->
       <ellipse cx="88" cy="108" rx="19" ry="15" fill="#fff8ee"/>
       <ellipse cx="112" cy="108" rx="19" ry="15" fill="#fff8ee"/>
       <ellipse cx="100" cy="113" rx="17" ry="13" fill="#fff8ee"/>
 
-      <!-- Kropeczki wąsików na pyszczku -->
       <circle cx="78" cy="109" r="1.3" fill="#92400e" opacity=".7"/>
       <circle cx="82" cy="112" r="1.3" fill="#92400e" opacity=".7"/>
       <circle cx="77" cy="115" r="1.3" fill="#92400e" opacity=".7"/>
@@ -7399,34 +7831,28 @@ const DOG_SVG = `
       <circle cx="118" cy="112" r="1.3" fill="#92400e" opacity=".7"/>
       <circle cx="123" cy="115" r="1.3" fill="#92400e" opacity=".7"/>
 
-      <!-- Zaróżowione rumieńce -->
-      <circle cx="62" cy="107" r="9" fill="#ff4d6d" opacity=".45"/>
-      <circle cx="138" cy="107" r="9" fill="#ff4d6d" opacity=".45"/>
+      <circle cx="62" cy="107" r="11" fill="url(#dog-blush)"/>
+      <circle cx="138" cy="107" r="11" fill="url(#dog-blush)"/>
 
-      <!-- Bezpieczne sloty oczu -->
       <g class="eyes">
-        <g class="eye-slot" transform="translate(76 90)"><g class="eye"><ellipse rx="11" ry="14" fill="#201526"/><g class="pupil"><circle cx="3" cy="-5" r="4.6" fill="#fff"/><circle cx="-3" cy="4" r="2.2" fill="#fff" opacity=".85"/><circle cx="0" cy="1" r="1.3" fill="#fff" opacity=".9"/></g></g></g>
-        <g class="eye-slot" transform="translate(124 90)"><g class="eye"><ellipse rx="11" ry="14" fill="#201526"/><g class="pupil"><circle cx="3" cy="-5" r="4.6" fill="#fff"/><circle cx="-3" cy="4" r="2.2" fill="#fff" opacity=".85"/><circle cx="0" cy="1" r="1.3" fill="#fff" opacity=".9"/></g></g></g>
+        <g class="eye-slot" transform="translate(76 90)"><g class="eye"><ellipse rx="11.5" ry="14.5" fill="#201526"/><ellipse rx="9.5" ry="12" fill="none" stroke="#f59e0b" stroke-width="1.3" opacity=".55"/><g class="pupil"><circle cx="3" cy="-5" r="4.8" fill="#fff"/><circle cx="-3" cy="4" r="2.2" fill="#fff" opacity=".85"/><circle cx="0" cy="1" r="1.3" fill="#fff" opacity=".95"/></g></g></g>
+        <g class="eye-slot" transform="translate(124 90)"><g class="eye"><ellipse rx="11.5" ry="14.5" fill="#201526"/><ellipse rx="9.5" ry="12" fill="none" stroke="#f59e0b" stroke-width="1.3" opacity=".55"/><g class="pupil"><circle cx="3" cy="-5" r="4.8" fill="#fff"/><circle cx="-3" cy="4" r="2.2" fill="#fff" opacity=".85"/><circle cx="0" cy="1" r="1.3" fill="#fff" opacity=".95"/></g></g></g>
       </g>
 
-      <!-- Oczy zamknięte (mruganie / radość) -->
       <g class="eyes-closed" fill="none" stroke="#201526" stroke-width="5" stroke-linecap="round">
         <path d="M64 94 Q76 80 88 94"/>
         <path d="M112 94 Q124 80 136 94"/>
       </g>
 
-      <!-- Błyszczący nosek trufelka z odblaskami światła -->
       <path d="M91 100 C 91 95, 109 95, 109 100 C 109 108, 91 108, 91 100 Z" fill="#1e1b4b"/>
       <ellipse cx="96" cy="98.5" rx="3" ry="1.4" fill="#ffffff" opacity=".85"/>
       <circle cx="103" cy="100" r="1" fill="#ffffff" opacity=".5"/>
 
-      <!-- Wywieszony wesoły języczek z bruzdą -->
       <g class="tongue">
         <path d="M95 116 C 94 130, 106 130, 105 116 Z" fill="#fb7185" stroke="#e11d48" stroke-width="1.5"/>
         <line x1="100" y1="117" x2="100" y2="126" stroke="#e11d48" stroke-width="1.3" stroke-linecap="round"/>
       </g>
 
-      <!-- Uśmiech pieska -->
       <path class="mouth m-smile" d="M100 108 L100 114 M100 114 Q91 122 83 115 M100 114 Q109 122 117 115" stroke="#201526" stroke-width="3.2" fill="none" stroke-linecap="round"/>
       <path class="mouth m-open" d="M87 114 q13 22 26 0 z" fill="#201526"/>
       <path class="mouth m-sad" d="M87 124 q13 -14 26 0" stroke="#201526" stroke-width="3.2" fill="none" stroke-linecap="round"/>
@@ -7458,6 +7884,7 @@ function createDog({ size = 'md', pokeLines = DOG_POKE } = {}) {
   const el = h('div', { class: `dog-wrap dog-${size}` }, figure, bubble);
 
   let typeId = 0, revertT, dead = false;
+  let rafId = 0, lastX = 0, lastY = 0;
 
   function setMood(m, revertMs = 0) {
     svg.dataset.mood = m;
@@ -7495,15 +7922,25 @@ function createDog({ size = 'md', pokeLines = DOG_POKE } = {}) {
     say(rand(pokeLines), 'cheer', { revert: 2000 });
   });
 
-  function onMove(e) {
-    if (!el.isConnected) return;
+  function updateLook() {
+    rafId = 0;
+    if (dead || !el.isConnected) return;
     const r = svg.getBoundingClientRect();
-    const dx = e.clientX - (r.left + r.width / 2);
-    const dy = e.clientY - (r.top + r.height * .4);
+    const dx = lastX - (r.left + r.width / 2);
+    const dy = lastY - (r.top + r.height * .4);
     const d = Math.hypot(dx, dy) || 1;
     const k = Math.min(1, d / 220);
     svg.style.setProperty('--px', (dx / d * k * 4).toFixed(2));
     svg.style.setProperty('--py', (dy / d * k * 4).toFixed(2));
+  }
+
+  function onMove(e) {
+    if (e.pointerType === 'touch' || dead || !el.isConnected) return;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    if (!rafId) {
+      rafId = typeof requestAnimationFrame === 'function' ? requestAnimationFrame(updateLook) : (updateLook(), 0);
+    }
   }
   addEventListener('pointermove', onMove, { passive: true });
 
@@ -7511,6 +7948,7 @@ function createDog({ size = 'md', pokeLines = DOG_POKE } = {}) {
     while (!dead) {
       await sleep(rand([3500, 5000, 6500]));
       if (dead || !el.isConnected) continue;
+      if (typeof document !== 'undefined' && document.hidden) continue;
       const pick = rand(['ear-twitch', 'tail-fast', 'hop']);
       flash(pick, 800);
     }
@@ -7528,6 +7966,7 @@ function createDog({ size = 'md', pokeLines = DOG_POKE } = {}) {
       dead = true;
       typeId++;
       clearTimeout(revertT);
+      if (rafId && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(rafId);
       removeEventListener('pointermove', onMove);
       el.remove();
     }
@@ -7541,7 +7980,11 @@ function createDog({ size = 'md', pokeLines = DOG_POKE } = {}) {
 const OCTOPUS_SVG = `
 <svg class="octopus" viewBox="0 0 200 230" data-mood="happy" aria-hidden="true">
   <defs>
-    <radialGradient id="octo-head-g" cx="42%" cy="38%" r="65%">
+    <radialGradient id="octo-shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000" stop-opacity=".3"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="octo-head-g" cx="42%" cy="35%" r="65%">
       <stop offset="0%" stop-color="#f472b6"/>
       <stop offset="50%" stop-color="#c084fc"/>
       <stop offset="100%" stop-color="#7e22ce"/>
@@ -7554,15 +7997,16 @@ const OCTOPUS_SVG = `
       <stop offset="0%" stop-color="#2dd4bf"/>
       <stop offset="100%" stop-color="#0f766e"/>
     </linearGradient>
+    <radialGradient id="octo-blush" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff4d6d" stop-opacity=".55"/>
+      <stop offset="100%" stop-color="#ff4d6d" stop-opacity="0"/>
+    </radialGradient>
   </defs>
 
-  <!-- Miękki cień pod ośmiornicą -->
-  <ellipse cx="100" cy="222" rx="58" ry="6" fill="#000" opacity=".22"/>
+  <ellipse cx="100" cy="222" rx="60" ry="7" fill="url(#octo-shadow)"/>
 
   <g class="all">
-    <!-- 8 Macków Ośmiornicy Inki (promieniście jak gałęzie mapy myśli) -->
     <g class="tentacles">
-      <!-- Tylne macki (ciemniejsze, rozłożone promieniście) -->
       <g class="tentacles-back" stroke="url(#octo-tentacle-g)" stroke-width="14" fill="none" stroke-linecap="round">
         <path class="tentacle-back-1" d="M68 135 C 32 145, 16 175, 24 204 C 28 216, 42 216, 48 206 C 52 198, 48 186, 62 172"/>
         <path class="tentacle-back-2" d="M132 135 C 168 145, 184 175, 176 204 C 172 216, 158 216, 152 206 C 148 198, 152 186, 138 172"/>
@@ -7573,11 +8017,11 @@ const OCTOPUS_SVG = `
       <!-- Pędzel artystki myśli w prawej macce -->
       <g class="octo-brush" transform="translate(162 138) rotate(35)">
         <rect x="-3" y="-18" width="6" height="32" rx="2" fill="#d97706"/>
+        <rect x="-3.4" y="9" width="6.8" height="5" rx="1" fill="#e2e8f0"/>
         <path d="M-4 14 L0 26 L4 14 Z" fill="#7e22ce"/>
-        <circle cx="0" cy="25" r="2.5" fill="#f43f5e"/>
+        <circle cx="0" cy="25" r="2.8" fill="#22d3ee"/>
       </g>
 
-      <!-- Przednie macki z widocznymi przyssawkami -->
       <g class="tentacles-front">
         <path class="tentacle-front-1" d="M72 138 C 50 162, 45 196, 62 215 C 72 224, 84 212, 78 200 C 74 190, 80 180, 84 160" stroke="url(#octo-head-g)" stroke-width="15" fill="none" stroke-linecap="round"/>
         <circle cx="53" cy="180" r="3.2" fill="#fbcfe8"/>
@@ -7604,9 +8048,11 @@ const OCTOPUS_SVG = `
       <ellipse cx="100" cy="88" rx="58" ry="52" fill="url(#octo-head-g)"/>
       <ellipse cx="100" cy="120" rx="46" ry="24" fill="url(#octo-head-g)"/>
 
-      <!-- Błysk światła na czubku głowy -->
+      <!-- Perłowy błysk i świetliste kropki -->
       <ellipse cx="76" cy="54" rx="14" ry="7" fill="#ffffff" opacity=".35" transform="rotate(-25 76 54)"/>
-      <circle cx="94" cy="50" r="3" fill="#ffffff" opacity=".4"/>
+      <circle cx="94" cy="50" r="3" fill="#ffffff" opacity=".45"/>
+      <circle cx="136" cy="64" r="3.5" fill="#fbcfe8" opacity=".4"/>
+      <circle cx="144" cy="74" r="2" fill="#fbcfe8" opacity=".35"/>
 
       <!-- Turkusowy beret artystki myśli -->
       <g class="beret" transform="translate(100 42) rotate(-14)">
@@ -7616,23 +8062,20 @@ const OCTOPUS_SVG = `
         <line x1="0" y1="-14" x2="0" y2="-6" stroke="#fef08a" stroke-width="2"/>
       </g>
 
-      <!-- Zaróżowione rumieńce -->
-      <circle cx="62" cy="107" r="9" fill="#ff4d6d" opacity=".5"/>
-      <circle cx="138" cy="107" r="9" fill="#ff4d6d" opacity=".5"/>
+      <circle cx="62" cy="107" r="11" fill="url(#octo-blush)"/>
+      <circle cx="138" cy="107" r="11" fill="url(#octo-blush)"/>
 
       <!-- Bezpieczne standardowe sloty oczu -->
       <g class="eyes">
-        <g class="eye-slot" transform="translate(76 90)"><g class="eye"><ellipse rx="11" ry="14" fill="#201526"/><g class="pupil"><circle cx="3" cy="-5" r="4.6" fill="#fff"/><circle cx="-3" cy="4" r="2.2" fill="#fff" opacity=".85"/><circle cx="0" cy="1" r="1.3" fill="#fff" opacity=".9"/></g></g></g>
-        <g class="eye-slot" transform="translate(124 90)"><g class="eye"><ellipse rx="11" ry="14" fill="#201526"/><g class="pupil"><circle cx="3" cy="-5" r="4.6" fill="#fff"/><circle cx="-3" cy="4" r="2.2" fill="#fff" opacity=".85"/><circle cx="0" cy="1" r="1.3" fill="#fff" opacity=".9"/></g></g></g>
+        <g class="eye-slot" transform="translate(76 90)"><g class="eye"><ellipse rx="11.5" ry="14.5" fill="#201526"/><ellipse rx="9.5" ry="12" fill="none" stroke="#22d3ee" stroke-width="1.3" opacity=".6"/><g class="pupil"><circle cx="3" cy="-5" r="4.8" fill="#fff"/><circle cx="-3" cy="4" r="2.2" fill="#fff" opacity=".85"/><circle cx="0" cy="1" r="1.3" fill="#fff" opacity=".95"/></g></g></g>
+        <g class="eye-slot" transform="translate(124 90)"><g class="eye"><ellipse rx="11.5" ry="14.5" fill="#201526"/><ellipse rx="9.5" ry="12" fill="none" stroke="#22d3ee" stroke-width="1.3" opacity=".6"/><g class="pupil"><circle cx="3" cy="-5" r="4.8" fill="#fff"/><circle cx="-3" cy="4" r="2.2" fill="#fff" opacity=".85"/><circle cx="0" cy="1" r="1.3" fill="#fff" opacity=".95"/></g></g></g>
       </g>
 
-      <!-- Oczy zamknięte (mruganie / radość) -->
       <g class="eyes-closed" fill="none" stroke="#201526" stroke-width="5" stroke-linecap="round">
         <path d="M64 94 Q76 80 88 94"/>
         <path d="M112 94 Q124 80 136 94"/>
       </g>
 
-      <!-- Uśmieszek Inki -->
       <path class="mouth m-smile" d="M92 112 Q100 121 108 112" stroke="#201526" stroke-width="3.2" fill="none" stroke-linecap="round"/>
       <path class="mouth m-open" d="M89 112 q11 18 22 0 z" fill="#201526"/>
       <path class="mouth m-sad" d="M89 122 q11 -12 22 0" stroke="#201526" stroke-width="3.2" fill="none" stroke-linecap="round"/>
@@ -7664,6 +8107,7 @@ function createOctopus({ size = 'md', pokeLines = OCTOPUS_POKE } = {}) {
   const el = h('div', { class: `octopus-wrap octopus-${size}` }, figure, bubble);
 
   let typeId = 0, revertT, dead = false;
+  let rafId = 0, lastX = 0, lastY = 0;
 
   function setMood(m, revertMs = 0) {
     svg.dataset.mood = m;
@@ -7701,15 +8145,25 @@ function createOctopus({ size = 'md', pokeLines = OCTOPUS_POKE } = {}) {
     say(rand(pokeLines), 'cheer', { revert: 2000 });
   });
 
-  function onMove(e) {
-    if (!el.isConnected) return;
+  function updateLook() {
+    rafId = 0;
+    if (dead || !el.isConnected) return;
     const r = svg.getBoundingClientRect();
-    const dx = e.clientX - (r.left + r.width / 2);
-    const dy = e.clientY - (r.top + r.height * .4);
+    const dx = lastX - (r.left + r.width / 2);
+    const dy = lastY - (r.top + r.height * .4);
     const d = Math.hypot(dx, dy) || 1;
     const k = Math.min(1, d / 220);
     svg.style.setProperty('--px', (dx / d * k * 4).toFixed(2));
     svg.style.setProperty('--py', (dy / d * k * 4).toFixed(2));
+  }
+
+  function onMove(e) {
+    if (e.pointerType === 'touch' || dead || !el.isConnected) return;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    if (!rafId) {
+      rafId = typeof requestAnimationFrame === 'function' ? requestAnimationFrame(updateLook) : (updateLook(), 0);
+    }
   }
   addEventListener('pointermove', onMove, { passive: true });
 
@@ -7717,6 +8171,7 @@ function createOctopus({ size = 'md', pokeLines = OCTOPUS_POKE } = {}) {
     while (!dead) {
       await sleep(rand([3500, 5000, 6500]));
       if (dead || !el.isConnected) continue;
+      if (typeof document !== 'undefined' && document.hidden) continue;
       const pick = rand(['tentacle-wave', 'hop']);
       flash(pick, 800);
     }
@@ -7734,6 +8189,7 @@ function createOctopus({ size = 'md', pokeLines = OCTOPUS_POKE } = {}) {
       dead = true;
       typeId++;
       clearTimeout(revertT);
+      if (rafId && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(rafId);
       removeEventListener('pointermove', onMove);
       el.remove();
     }
@@ -15239,75 +15695,6 @@ return {
      15. APP ROUTING & CORE INIT
      ========================================================================== */
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
   const app = $('#app');
   let cleanup = null;
   let routeId = 0;
@@ -15408,14 +15795,6 @@ return {
   soundBtn?.addEventListener('click', () => { sound.toggle(); paintSound(); sfx.pop(); });
   paintSound();
 
-  
-  
-  
-  
-  
-  
-  
-  
   /* ---------- Język (PL / USA) ---------- */
   const langPlBtn = $('#langPlBtn');
   const langEnBtn = $('#langEnBtn');
@@ -15448,6 +15827,26 @@ return {
   if (typeof applyLangToDOM === 'function') {
     applyLangToDOM(typeof getLang === 'function' ? getLang() : 'pl');
   }
+
+  /* ---------- Motyw tła (Klasyczny / Świąteczny) ---------- */
+  const themeClassicBtn = $('#themeClassicBtn');
+  const themeFestiveBtn = $('#themeFestiveBtn');
+  const applyBgTheme = (theme) => {
+    const val = theme === 'festive' ? 'festive' : 'classic';
+    document.body.dataset.bgTheme = val;
+    store.set('bgTheme', val);
+    if (themeClassicBtn) {
+      themeClassicBtn.classList.toggle('active', val === 'classic');
+      themeClassicBtn.setAttribute('aria-pressed', String(val === 'classic'));
+    }
+    if (themeFestiveBtn) {
+      themeFestiveBtn.classList.toggle('active', val === 'festive');
+      themeFestiveBtn.setAttribute('aria-pressed', String(val === 'festive'));
+    }
+  };
+  themeClassicBtn?.addEventListener('click', () => { applyBgTheme('classic'); sfx.pop(); });
+  themeFestiveBtn?.addEventListener('click', () => { applyBgTheme('festive'); sfx.pop(); });
+  applyBgTheme(store.get('bgTheme', 'classic'));
 
   const guide = $('#guide');
   const openGuide = () => { guide?.showModal(); sfx.pop(); };

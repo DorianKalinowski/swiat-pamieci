@@ -1,6 +1,6 @@
 {
   "name": "swiat-pamieci",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Świat Pamięci – PWA gamifikująca 10 zaawansowanych systemów mnemotechnicznych dla dzieci i dorosłych",
   "main": "index.html",
   "scripts": {

@@ -1,4 +1,4 @@
-const VERSION = 'v6';
+const VERSION = 'v8';
 const CACHE = `swiat-pamieci-${VERSION}`;
 const ASSETS = [
   './', 'index.html', 'manifest.webmanifest', 'css/styles.css',
